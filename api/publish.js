@@ -55,6 +55,8 @@ module.exports = async (req, res) => {
       access: 'public',
       contentType: 'text/html; charset=utf-8',
       addRandomSuffix: false,
+      allowOverwrite: true,
+      cacheControlMaxAge: 60,
     });
   } catch (err) {
     console.error('Blob upload failed:', err);

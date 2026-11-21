@@ -1380,6 +1380,21 @@
       await store.put({ id: 'sessions', sessions: sessions, currentSessionIndex: currentSessionIndex });
     }
 
+    function createDefaultSession() {
+      return {
+        name: 'Session 1',
+        type: 'outline',
+        lines: [
+          { id: uuid(), text: 'this is an outine', indent: 0, referenceIds: [] },
+          { id: uuid(), text: 'you can indent here for sub points', indent: 1, referenceIds: [] }
+        ],
+        references: [
+          { id: uuid(), content: 'import your are.na links here', type: 'text' },
+          { id: uuid(), content: 'then drag them to your outline', type: 'text' }
+        ]
+      };
+    }
+
     async function loadData() {
       return new Promise((resolve) => {
         const tx = db.transaction('data', 'readonly');
@@ -1398,13 +1413,13 @@
                   currentSessionIndex: 0
                 });
               } else {
-                resolve({ sessions: [{ name: 'Session 1', lines: [], references: [] }], currentSessionIndex: 0 });
+                resolve({ sessions: [createDefaultSession()], currentSessionIndex: 0 });
               }
             };
-            oldRequest.onerror = () => resolve({ sessions: [{ name: 'Session 1', lines: [], references: [] }], currentSessionIndex: 0 });
+            oldRequest.onerror = () => resolve({ sessions: [createDefaultSession()], currentSessionIndex: 0 });
           }
         };
-        request.onerror = () => resolve({ sessions: [{ name: 'Session 1', lines: [], references: [] }], currentSessionIndex: 0 });
+        request.onerror = () => resolve({ sessions: [createDefaultSession()], currentSessionIndex: 0 });
       });
     }
 
@@ -1495,10 +1510,23 @@
       updatePublishCopyButtons();
     }
 
+    function getSessionPublishedId(session, type) {
+      if (session.published && session.published[type]) return session.published[type];
+      if (session.publishedId && session.publishedType === type) return session.publishedId;
+      return null;
+    }
+
+    function setSessionPublishedId(session, type, id) {
+      if (!session.published) session.published = {};
+      session.published[type] = id;
+      session.publishedId = id;
+      session.publishedType = type;
+    }
+
     function getPublishedUrl(type) {
-      const session = getCurrentSession();
-      if (!session.publishedId || session.publishedType !== type) return null;
-      return location.origin + '/p/' + session.publishedId;
+      const id = getSessionPublishedId(getCurrentSession(), type);
+      if (!id) return null;
+      return location.origin + '/p/' + id;
     }
 
     function updatePublishCopyButtons() {
@@ -1506,12 +1534,12 @@
       const outlineBtn = document.getElementById('copy-outline-link-btn');
       const mapBtn = document.getElementById('copy-map-link-btn');
       if (outlineBtn) {
-        const hasOutlineLink = session.publishedId && session.publishedType === 'outline';
+        const hasOutlineLink = !!getSessionPublishedId(session, 'outline');
         outlineBtn.disabled = !hasOutlineLink;
         outlineBtn.style.color = hasOutlineLink ? '' : '#ddd';
       }
       if (mapBtn) {
-        const hasMapLink = session.publishedId && session.publishedType === 'map';
+        const hasMapLink = !!getSessionPublishedId(session, 'map');
         mapBtn.disabled = !hasMapLink;
         mapBtn.style.color = hasMapLink ? '' : '#ddd';
       }
@@ -3159,10 +3187,14 @@
 
       try {
         analyticsTrack(analyticsPrefix + ' Publish Started');
-        const body = { html: appendPublishedShareUi(html), type };
-        if (session.publishedId && session.publishedType === type) {
-          body.id = session.publishedId;
+        if (window.location.protocol === 'file:') {
+          throw new Error('Publish needs the app served over http(s). Use vercel dev or open the deployed site.');
         }
+
+        const body = { html: appendPublishedShareUi(html), type };
+        const existingId = getSessionPublishedId(session, type);
+        if (existingId) body.id = existingId;
+
         const res = await fetch('/api/publish', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -3170,10 +3202,12 @@
         });
         const data = await res.json().catch(() => ({}));
         if (!res.ok) {
-          throw new Error(data.error || 'Publish failed');
+          const hint = res.status === 404
+            ? ' API route not found — run vercel dev locally or use the deployed site.'
+            : '';
+          throw new Error((data.error || 'Publish failed') + hint);
         }
-        session.publishedId = data.id;
-        session.publishedType = data.type || type;
+        setSessionPublishedId(session, data.type || type, data.id);
         saveData();
         analyticsTrack(analyticsPrefix + ' Published');
         updatePublishCopyButtons();
@@ -3310,6 +3344,16 @@
       const data = await loadData();
       sessions = data.sessions;
       currentSessionIndex = data.currentSessionIndex || 0;
+      if (!localStorage.getItem('defaultSeeded')) {
+        const s = sessions[0];
+        if (sessions.length === 1 && s && !s.type && (!s.lines || s.lines.length === 0) && (!s.references || s.references.length === 0) && (!s.mapPoints || s.mapPoints.length === 0)) {
+          const seeded = createDefaultSession();
+          seeded.name = s.name || seeded.name;
+          sessions[0] = seeded;
+          await saveData();
+        }
+        localStorage.setItem('defaultSeeded', '1');
+      }
       initMapDragDrop();
       renderTabs();
       renderLines();

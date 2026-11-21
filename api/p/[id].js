@@ -19,7 +19,7 @@ module.exports = async (req, res) => {
 
       if (!blob) continue;
 
-      const response = await fetch(blob.url);
+      const response = await fetch(blob.url, { cache: 'no-store' });
       if (!response.ok) {
         return res.status(404).send('Not found');
       }
@@ -27,7 +27,7 @@ module.exports = async (req, res) => {
       const html = patchPublishedHtml(await response.text());
 
       res.setHeader('Content-Type', 'text/html; charset=utf-8');
-      res.setHeader('Cache-Control', 'public, max-age=60, s-maxage=300');
+      res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=60, must-revalidate');
       return res.status(200).send(html);
     }
 
