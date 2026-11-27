@@ -1,5 +1,5 @@
 const QR_BUTTON =
-  '<button type="button" class="lr-qr-btn" id="lr-qr-btn" aria-label="Show QR code">QR code</button>';
+  '<button type="button" class="lr-qr-btn" id="lr-qr-btn" aria-label="Copy link">copy link</button>';
 
 const SHARE_STYLES = [
   '.export-header { display: flex; align-items: center; gap: 0.6rem; margin: 0 0 1.5rem; border-bottom: 1px dotted #ccc; padding-bottom: 0.5rem; flex-shrink: 0; }',
@@ -16,30 +16,16 @@ const SHARE_STYLES = [
   '.lr-qr-url { margin: 0.85rem 0 0; font-size: 0.72rem; color: #999; word-break: break-all; line-height: 1.35; }',
 ].join('\n');
 
-const SHARE_MARKUP =
-  '<div class="lr-qr-overlay" id="lr-qr-overlay" hidden>' +
-  '<div class="lr-qr-modal" role="dialog" aria-modal="true" aria-labelledby="lr-qr-title">' +
-  '<button type="button" class="lr-qr-close" id="lr-qr-close" aria-label="Close">&times;</button>' +
-  '<h2 class="lr-qr-title" id="lr-qr-title">Scan to open</h2>' +
-  '<img class="lr-qr-img" id="lr-qr-img" alt="QR code for this page" width="240" height="240">' +
-  '<p class="lr-qr-url" id="lr-qr-url"></p>' +
-  '</div></div>';
+const SHARE_MARKUP = '';
 
+// Keeps the legacy "lr-qr-btn" id/prefix so stripLegacyShareUi can recognise and replace earlier injections.
 const SHARE_SCRIPT =
-  '<script>(function(){' +
-  'var btn=document.getElementById("lr-qr-btn");' +
-  'var overlay=document.getElementById("lr-qr-overlay");' +
-  'var img=document.getElementById("lr-qr-img");' +
-  'var urlEl=document.getElementById("lr-qr-url");' +
-  'var closeBtn=document.getElementById("lr-qr-close");' +
-  'if(!btn||!overlay||!img)return;' +
-  'function openQr(){var u=location.href;urlEl.textContent=u;' +
-  'img.src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=10&data="+encodeURIComponent(u);overlay.hidden=false;}' +
-  'function closeQr(){overlay.hidden=true;}' +
-  'btn.addEventListener("click",openQr);' +
-  'closeBtn.addEventListener("click",closeQr);' +
-  'overlay.addEventListener("click",function(e){if(e.target===overlay)closeQr();});' +
-  'document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!overlay.hidden)closeQr();});' +
+  '<script>(function(){var btn=document.getElementById("lr-qr-btn");' +
+  'if(!btn)return;' +
+  'var t;function done(){btn.textContent="copied";clearTimeout(t);t=setTimeout(function(){btn.textContent="copy link";},1500);}' +
+  'btn.addEventListener("click",function(){var u=location.href;' +
+  'if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done,function(){window.prompt("Copy link",u);});}' +
+  'else{window.prompt("Copy link",u);}});' +
   '})();<\/script>';
 
 function stripLegacyShareUi(html) {
@@ -76,9 +62,30 @@ function appendPublishedShareUi(html) {
   return withHeader.replace('</body>', injection + '\n</body>');
 }
 
+const LEGACY_EXPAND_STYLES = [
+  '.outline-leaf, .outline-line { position: relative; padding-left: 0.95rem; color: #333; }',
+  '.outline-leaf::before, .outline-line::before { content: ""; position: absolute; left: 0.1rem; top: 0.62em; width: 4px; height: 4px; border-radius: 50%; background: #c9c5b4; }',
+  '.outline-leaf { margin: 0.4rem 0; }',
+  '.lr-node { margin: 0.4rem 0; }',
+  '.outline-children { margin: 0.2rem 0 0.5rem 0.2rem; padding-left: 0.75rem; border-left: 1px solid #e6e2d4; }',
+  '.outline-deeper { margin: 0.4rem 0; padding-left: 0; border-left: none; }',
+  '.outline-refs { margin-left: 0.95rem; }',
+].join('\n');
+
+// Older published outlines used collapsible <details>; render them fully expanded.
+function expandLegacyOutline(html) {
+  if (!html.includes('<details>')) return html;
+  return html
+    .replace(/<details>/g, '<div class="lr-node">')
+    .replace(/<\/details>/g, '</div>')
+    .replace(/<summary>/g, '<div class="outline-line">')
+    .replace(/<\/summary>/g, '</div>')
+    .replace('</head>', '<style>\n' + LEGACY_EXPAND_STYLES + '\n</style>\n</head>');
+}
+
 function patchPublishedHtml(html) {
   if (!html.includes('export-title')) return html;
-  return appendPublishedShareUi(html);
+  return appendPublishedShareUi(expandLegacyOutline(html));
 }
 
 module.exports = {
