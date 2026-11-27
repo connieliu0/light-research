@@ -1,0 +1,473 @@
+{
+  "sessions": [
+    {
+      "name": "Session 1",
+      "lines": [
+        {
+          "id": "6fbb108b-6dbe-462d-ba07-8879880a888c",
+          "text": "Below is a sample outline I wrote for&nbsp;https://waves.connie.surf/p/small-networks about inprogress.works",
+          "indent": 0,
+          "referenceIds": []
+        },
+        {
+          "id": "7460d475-6587-4b77-bafa-2981a154ed5a",
+          "text": "Feature mechanics of inprogress.works that allowed what I believed in",
+          "referenceIds": []
+        },
+        {
+          "id": "3b1c4c57-175d-4d7f-b666-7d8104bff327",
+          "text": "hyperspecificity in social apps but broadness in the category",
+          "referenceIds": [
+            "8add983c-86ba-4634-a56c-3fff03d786e0"
+          ],
+          "indent": 1
+        },
+        {
+          "id": "2d7bbbd1-df00-4075-b7d2-9abd8234affb",
+          "text": "I think another underdiscussed is the accessibility to the world / tied in to real worldness",
+          "referenceIds": [
+            "fe78c4c6-b1a7-4815-8b32-68f6416a046b"
+          ]
+        },
+        {
+          "id": "55ea00de-72a5-4ff6-ab6d-4d2ff6c5b98f",
+          "text": "distribution to people you don’t know",
+          "referenceIds": [],
+          "indent": 1
+        },
+        {
+          "id": "42f0f5f5-5412-4689-abb3-c356ac6e3ecf",
+          "text": "how do people find things?",
+          "referenceIds": [
+            "e5c486c6-8ecf-4c89-96ab-cb9d443ca908",
+            "230c1e6b-98d7-49af-a876-17c53480768e"
+          ],
+          "indent": 1
+        },
+        {
+          "id": "49b517df-8dd9-48f4-821e-53559c46b20d",
+          "text": "the algo works and doesn’t work - going viral on twitter / instagram in order to promote IPW",
+          "referenceIds": [
+            "c56029fd-4982-451f-a311-58284a5fd668",
+            "fd8e9685-2812-4a5d-8c05-13a7f895cfe3",
+            "c59cb49e-c850-4871-b9d4-db444bf4538d",
+            "b2c99726-fb48-47c7-bc9f-2099759a3513"
+          ],
+          "indent": 1
+        },
+        {
+          "id": "f446ca71-2263-462f-92fc-a29ddc2a628d",
+          "text": "platform capitalism...",
+          "indent": 2,
+          "referenceIds": [
+            "264c4f93-bce6-4e70-a2f0-f01728640d66",
+            "68e3adb3-594c-4d24-9189-bcf837a01df1"
+          ]
+        },
+        {
+          "id": "91cd978e-6ecd-4650-ad85-8dedeafff8a1",
+          "text": "but the funnel is the algo → curated lists → etc",
+          "referenceIds": []
+        },
+        {
+          "id": "55154f9f-1831-43a9-8f3d-22d276821c02",
+          "text": "Most small networks are reflections of the real world, but not of the whole world",
+          "referenceIds": [
+            "c472de5b-0329-425e-ba19-d6c32864289a",
+            "1af3f915-1722-464a-bf5b-0e0d222c24bd",
+            "acce5f52-a11b-4718-b61a-953eb8b13db6",
+            "60213be3-18ec-4754-8061-2ad123c8d59a",
+            "d1ff5468-4f98-4d8d-ba44-fd01467eeb7a",
+            "19858979-a26f-411e-8c36-4b37ab47d65a",
+            "6f5a1a36-b75e-4958-8288-c645f259bfa8"
+          ],
+          "indent": 1
+        },
+        {
+          "id": "2dcc4f4e-24a8-4e50-aadd-49ddd4042f11",
+          "text": "moving to cities w creative tech i could create my own community from myself but if i lived in a remote place then i’d rely on the public forums of the internet much more",
+          "referenceIds": [],
+          "indent": 2
+        },
+        {
+          "id": "39bf5c2a-b8f5-4a8e-a7d5-1a6e78fe4c13",
+          "text": "a lot of small networks are rooted in real life",
+          "indent": 2,
+          "referenceIds": [
+            "1b3c0924-38a7-41ff-b742-d47a412df769",
+            "5c0282b0-2ea4-4c0c-b8c6-5d3b1c3e9b14"
+          ]
+        },
+        {
+          "id": "5489d8cc-a744-44d4-828f-e49414265ce9",
+          "text": "I’m interested in bsky / anisota - I wonder when it’ll emerge in a legible way - something my non tech friends are aligned with",
+          "referenceIds": [
+            "9769773f-6980-48b2-a0b7-e3d95697d727",
+            "66a4232a-0211-4b59-8afb-a9feb7c8751a"
+          ]
+        },
+        {
+          "id": "a06dd9d6-1333-4a2a-8002-2c83ca97f879",
+          "text": "Checking social media is simply not a big part of their day",
+          "referenceIds": []
+        },
+        {
+          "id": "1fda226c-47f0-4dff-b0ba-04316ad3e071",
+          "text": "Can we truly leave big social networks?",
+          "indent": 0,
+          "referenceIds": [
+            "668c9ed8-6804-42f4-997b-0090fece5ff7",
+            "cc38cabe-dcf6-4b5c-9442-5fa480382b07",
+            "48670f35-0423-4377-819c-c8d298d7a0b0"
+          ]
+        },
+        {
+          "id": "29418d08-21c7-43f9-bf19-fafe42109d2c",
+          "text": "Conclusion: longetivity - I’ve been thinking of it as a place an idea, like stores nothing lasts forever but I hope it leaves an impact on you",
+          "referenceIds": []
+        },
+        {
+          "id": "5f7a012d-490b-4695-b8fb-903f75a54f12",
+          "text": "it's like a park that exists",
+          "indent": 1,
+          "referenceIds": [
+            "645ed3b8-8dd2-421d-8d72-75f8a9604285"
+          ]
+        },
+        {
+          "id": "7221fed2-432e-4d12-8a7c-6eca528944eb",
+          "text": "",
+          "indent": 0,
+          "referenceIds": []
+        }
+      ],
+      "references": [
+        {
+          "id": "9769773f-6980-48b2-a0b7-e3d95697d727",
+          "content": "https://bsky.app/profile/anisota.net",
+          "type": "url"
+        },
+        {
+          "id": "264c4f93-bce6-4e70-a2f0-f01728640d66",
+          "content": "https://attachments.are.na/3124352/7a36bb78d1a88fc8c56df51697b977c7.pdf?1543575237",
+          "type": "url"
+        },
+        {
+          "id": "668c9ed8-6804-42f4-997b-0090fece5ff7",
+          "content": "https://www.wrecka.ge/against-the-dark-forest/#:~:text=So%20what%20about,the%20Internet%2C%20maybe.",
+          "type": "url"
+        },
+        {
+          "id": "cc38cabe-dcf6-4b5c-9442-5fa480382b07",
+          "content": "https://unplatform.fromthesuperhighway.com/",
+          "type": "url"
+        },
+        {
+          "id": "fe78c4c6-b1a7-4815-8b32-68f6416a046b",
+          "content": "https://www.ystrickler.com/unscale-the-internet/#:~:text=These%20are%20the,been%20tweeting%20again.",
+          "type": "url"
+        },
+        {
+          "id": "e5c486c6-8ecf-4c89-96ab-cb9d443ca908",
+          "content": "https://howdidyoufind.me/",
+          "type": "url"
+        },
+        {
+          "id": "8add983c-86ba-4634-a56c-3fff03d786e0",
+          "content": "https://www.earlymagazine.com/articles/can-the-internet-feel-better#:~:text=There%27s%20definitely%20copies,we%20ask%20why.",
+          "type": "url"
+        },
+        {
+          "id": "66a4232a-0211-4b59-8afb-a9feb7c8751a",
+          "content": "https://bsky.app/profile/anisota.net",
+          "type": "url"
+        },
+        {
+          "id": "68e3adb3-594c-4d24-9189-bcf837a01df1",
+          "content": "Instagram serves a lot of different purposes that it was never made for. It's become the mutual aid space, the mall, the community forum, the therapy couch. And it's failing at all of it. People are feeling unseen in so many different ways.&nbsp;",
+          "type": "text"
+        },
+        {
+          "id": "acce5f52-a11b-4718-b61a-953eb8b13db6",
+          "content": "https://meetinghouse.cc/",
+          "type": "url"
+        },
+        {
+          "id": "c472de5b-0329-425e-ba19-d6c32864289a",
+          "content": "https://cyberspace.online/",
+          "type": "url"
+        },
+        {
+          "id": "230c1e6b-98d7-49af-a876-17c53480768e",
+          "content": "thinking also about large networks. people finding each other in nyc there are so many of these apps now why https://www.kndrd.com/",
+          "type": "text"
+        },
+        {
+          "id": "1af3f915-1722-464a-bf5b-0e0d222c24bd",
+          "content": "https://www.2000.town/",
+          "type": "url"
+        },
+        {
+          "id": "60213be3-18ec-4754-8061-2ad123c8d59a",
+          "content": "https://streams.place/",
+          "type": "url"
+        },
+        {
+          "id": "d1ff5468-4f98-4d8d-ba44-fd01467eeb7a",
+          "content": "https://midnight.pub/",
+          "type": "url"
+        },
+        {
+          "id": "48670f35-0423-4377-819c-c8d298d7a0b0",
+          "content": "https://www.earlymagazine.com/articles/can-the-internet-feel-better",
+          "type": "url"
+        },
+        {
+          "id": "b2c99726-fb48-47c7-bc9f-2099759a3513",
+          "content": "https://x.com/_waleedshahid/status/1902913741651345440/photo/1",
+          "type": "url"
+        },
+        {
+          "id": "19858979-a26f-411e-8c36-4b37ab47d65a",
+          "content": "https://goodsong.club/",
+          "type": "url"
+        },
+        {
+          "id": "c59cb49e-c850-4871-b9d4-db444bf4538d",
+          "content": "https://www.ystrickler.com/the-dark-forest-theory-of-the-internet/",
+          "type": "url"
+        },
+        {
+          "id": "c56029fd-4982-451f-a311-58284a5fd668",
+          "content": "https://www.dazeddigital.com/life-culture/article/66029/1/social-media-death-spiral-twitter-x-tiktok-instagram-elon-musk-mark-zuckerberg",
+          "type": "url"
+        },
+        {
+          "id": "fd8e9685-2812-4a5d-8c05-13a7f895cfe3",
+          "content": "https://www.npr.org/2024/10/22/nx-s1-5156184/elon-musk-trump-election-x-twitter",
+          "type": "text"
+        },
+        {
+          "id": "5c0282b0-2ea4-4c0c-b8c6-5d3b1c3e9b14",
+          "content": "https://www.iloveleejoo.com/index.html",
+          "type": "url"
+        },
+        {
+          "id": "645ed3b8-8dd2-421d-8d72-75f8a9604285",
+          "content": "https://special.fish/",
+          "type": "url"
+        },
+        {
+          "id": "1b3c0924-38a7-41ff-b742-d47a412df769",
+          "content": "https://andys.world/",
+          "type": "url"
+        },
+        {
+          "id": "6f5a1a36-b75e-4958-8288-c645f259bfa8",
+          "content": "http://petals.network/",
+          "type": "url"
+        }
+      ]
+    },
+    {
+      "name": "Session 2",
+      "lines": [],
+      "references": [
+        {
+          "id": "5b889120-1ab2-4f76-a2cf-54e79b25fc80",
+          "content": "https://images.are.na/eyJidWNrZXQiOiJhcmVuYV9pbWFnZXMiLCJrZXkiOiI0NjY1NDkxMC9vcmlnaW5hbF9jNTU3N2EyYmI4NmFhOTM0OWYyMzgwMGVjMGE1ZTJkOS5wbmciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjEyMDAsImhlaWdodCI6MTIwMCwiZml0IjoiaW5zaWRlIiwid2l0aG91dEVubGFyZ2VtZW50Ijp0cnVlfSwid2VicCI6eyJxdWFsaXR5Ijo3NX0sImpwZWciOnsicXVhbGl0eSI6NzV9LCJyb3RhdGUiOm51bGx9fQ==?bc=0",
+          "type": "image"
+        },
+        {
+          "id": "266e30b1-892b-4876-9465-2a14b7271e1e",
+          "content": "there's a trend of people trying to become influencers who increasingly don't engage with other's people work on the feed",
+          "type": "text"
+        },
+        {
+          "id": "7862dc57-febe-445d-90a1-ce4930c0d221",
+          "content": "I spent all this time making a web browser, when I realized I didn’t want to use the internet anymore.",
+          "type": "text"
+        },
+        {
+          "id": "88269319-d045-4800-b387-8e6136140e30",
+          "content": "https://noscroll.com/",
+          "type": "url"
+        },
+        {
+          "id": "9a7210e6-4da8-4a4e-8619-18011d633286",
+          "content": "https://www.thenation.com/article/society/my-dumb-journey-through-a-smartphone-world/",
+          "type": "url"
+        },
+        {
+          "id": "c456cccd-437f-4307-a56a-b2bea8906a54",
+          "content": "https://images.are.na/eyJidWNrZXQiOiJhcmVuYV9pbWFnZXMiLCJrZXkiOiI0NTY3NjEwMi9vcmlnaW5hbF9jZjdjNTkyMDQxYzQwODI2OWMzNDQ0M2UwNDVmNGMxZC5wbmciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjEyMDAsImhlaWdodCI6MTIwMCwiZml0IjoiaW5zaWRlIiwid2l0aG91dEVubGFyZ2VtZW50Ijp0cnVlfSwid2VicCI6eyJxdWFsaXR5Ijo3NX0sImpwZWciOnsicXVhbGl0eSI6NzV9LCJyb3RhdGUiOm51bGx9fQ==?bc=0",
+          "type": "image"
+        },
+        {
+          "id": "79151622-de58-4a65-b4d3-322f67401074",
+          "content": "https://dumb.co/phone",
+          "type": "url"
+        },
+        {
+          "id": "4318a7bf-aff8-4234-8089-eb7c3a464e9d",
+          "content": "https://www.instagram.com/reel/DWT_BfLD4VD/?igsh=bzFqajBmM3h4dnZy",
+          "type": "url"
+        },
+        {
+          "id": "47839357-ad67-4587-ac4c-529bfdcb102c",
+          "content": "going to the studio without my phone and leaving it in my house",
+          "type": "text"
+        },
+        {
+          "id": "da76ec82-5208-4c1d-81b1-462f31c084c6",
+          "content": "https://nor.ma/",
+          "type": "url"
+        },
+        {
+          "id": "9a74d607-7209-4017-a920-b6000922d72d",
+          "content": "https://attachments.are.na/14402757/659ff932d8217a43069675d420188711.pdf?1639858566",
+          "type": "url"
+        },
+        {
+          "id": "b19ff8bc-b4e2-4110-9a8e-fad5bb6440a9",
+          "content": "https://gozinging.com/",
+          "type": "url"
+        },
+        {
+          "id": "fb1dfe81-8e70-4d72-8827-b027ea08e626",
+          "content": "Mitski - Where's My Phone? (Official Video)",
+          "type": "text"
+        },
+        {
+          "id": "4108dabd-c4a4-46fb-8241-723115f599f9",
+          "content": "https://images.are.na/eyJidWNrZXQiOiJhcmVuYV9pbWFnZXMiLCJrZXkiOiI0MjcxNjIzMi9vcmlnaW5hbF9mMWUxNjJmNzc0OWEyMDBmYmM1OWY2OTIwMmQxNzRhZi5wbmciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjEyMDAsImhlaWdodCI6MTIwMCwiZml0IjoiaW5zaWRlIiwid2l0aG91dEVubGFyZ2VtZW50Ijp0cnVlfSwid2VicCI6eyJxdWFsaXR5Ijo3NX0sImpwZWciOnsicXVhbGl0eSI6NzV9LCJyb3RhdGUiOm51bGx9fQ==?bc=0",
+          "type": "image"
+        },
+        {
+          "id": "24097c3f-591d-413b-bbac-c6b05078d030",
+          "content": "https://images.are.na/eyJidWNrZXQiOiJhcmVuYV9pbWFnZXMiLCJrZXkiOiI0MjYwMjI4Ni9vcmlnaW5hbF8xMGFmNGIxZDg1MGZkNDY3NDE1MDFlNTc0ZWIwNDU5Yi5qcGciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjEyMDAsImhlaWdodCI6MTIwMCwiZml0IjoiaW5zaWRlIiwid2l0aG91dEVubGFyZ2VtZW50Ijp0cnVlfSwid2VicCI6eyJxdWFsaXR5Ijo3NX0sImpwZWciOnsicXVhbGl0eSI6NzV9LCJyb3RhdGUiOm51bGx9fQ==?bc=0",
+          "type": "image"
+        },
+        {
+          "id": "ebbc83ef-c17e-4dc6-ba97-eb10788bdbb9",
+          "content": "life without social media",
+          "type": "text"
+        },
+        {
+          "id": "37c6954f-96d9-4f9d-81da-790fd4d52df0",
+          "content": "https://www.aadillpickle.com/blog/iphone-setup",
+          "type": "url"
+        },
+        {
+          "id": "1a4d5b8b-663b-485d-a811-ec10b34fe278",
+          "content": "https://www.tommydixon.ca/p/how-to-end-your-extremely-online",
+          "type": "url"
+        },
+        {
+          "id": "53233c3e-48f6-45ab-ac80-c804db23daf7",
+          "content": "https://apps.apple.com/de/app/focus-friend-by-hank-green/id6742278016?l=en-GB",
+          "type": "url"
+        },
+        {
+          "id": "487c0e65-247b-488d-b511-8342218c2e52",
+          "content": "https://apps.apple.com/de/app/kumo-offline-friend/id6756067305?l=en-GB",
+          "type": "url"
+        },
+        {
+          "id": "aa4e7e05-3656-4b7e-9a2c-7f2d142e2d1c",
+          "content": "https://open.substack.com/pub/madebygps/p/my-weekly-screen-time-is-41-minutes?r=l8um2&utm_medium=ios",
+          "type": "url"
+        },
+        {
+          "id": "7f2d3078-739c-4b32-8dd6-3d3f7c8638f5",
+          "content": "https://images.are.na/eyJidWNrZXQiOiJhcmVuYV9pbWFnZXMiLCJrZXkiOiI0MTYxMjQ5NC9vcmlnaW5hbF9hZjM1ZWM2OWQyOWFmM2M5NzEzOTM1OTZlNDMwN2NjMC5wbmciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjEyMDAsImhlaWdodCI6MTIwMCwiZml0IjoiaW5zaWRlIiwid2l0aG91dEVubGFyZ2VtZW50Ijp0cnVlfSwid2VicCI6eyJxdWFsaXR5Ijo3NX0sImpwZWciOnsicXVhbGl0eSI6NzV9LCJyb3RhdGUiOm51bGx9fQ==?bc=0",
+          "type": "image"
+        },
+        {
+          "id": "ff256035-787a-4a3b-89f5-42b923bdfa45",
+          "content": "https://www.flipphone.co/",
+          "type": "url"
+        },
+        {
+          "id": "60863c24-7935-40e2-9415-e42c0a4ff909",
+          "content": "https://internetsculptures.com/object/phone-pillow?fbclid=PAdGRleAOET9ZleHRuA2FlbQIxMQBzcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAaeTeLDo-ZLNJEr221TdaaVryvSJwGbmEjRYs1P2awDwKx38imMSzOi_-XLAfQ_aem_06RVnd8o9A2GzyI-txtyiA",
+          "type": "url"
+        },
+        {
+          "id": "42dc07f6-14fb-4b32-bcad-8de683ae7ed4",
+          "content": "offline user behavior",
+          "type": "text"
+        },
+        {
+          "id": "5fe3b214-e7fb-4f7d-b814-cb35ad6a487a",
+          "content": "https://www.timetorefuse.com/",
+          "type": "url"
+        },
+        {
+          "id": "55b29c5d-981c-4091-b6f2-dab7b35576be",
+          "content": "https://getfreewrite.com/?srsltid=AfmBOoo74DFC-YRfIS1DnOxUxoCxNsWsSOKQMv2WdLp6XiJ0Qs3lg4w0",
+          "type": "url"
+        },
+        {
+          "id": "8bae8491-0029-41d4-8716-6f53830ae16e",
+          "content": "LISTERS: A Glimpse Into Extreme Birdwatching",
+          "type": "text"
+        },
+        {
+          "id": "964e5a33-08c6-4512-b049-468a5370bab4",
+          "content": "https://images.are.na/eyJidWNrZXQiOiJhcmVuYV9pbWFnZXMiLCJrZXkiOiIzOTE5NjI5NS9vcmlnaW5hbF8yZjBjMjNlZjc5MTUxYTllM2EzMWQwZDM0NzA0OTE1MS5qcGciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjEyMDAsImhlaWdodCI6MTIwMCwiZml0IjoiaW5zaWRlIiwid2l0aG91dEVubGFyZ2VtZW50Ijp0cnVlfSwid2VicCI6eyJxdWFsaXR5Ijo3NX0sImpwZWciOnsicXVhbGl0eSI6NzV9LCJyb3RhdGUiOm51bGx9fQ==?bc=0",
+          "type": "image"
+        },
+        {
+          "id": "9215325c-eec6-4027-a0e9-7d7726084889",
+          "content": "https://www.amazon.com/ySky-Portable-Self-Control-Excessive-Addiction/dp/B08NS9315J/ref=sr_1_1_sspa?crid=2NOGGS90FM29S&dib=eyJ2IjoiMSJ9.P_knz5KC9u2inMK3TX0n3eQ4J1cCX8hWINU12oYZ_3cfl6nLU0N21w8CZXYDCyOiQ9e-6HsVgP4_FQsVB05n-QPsQF7jlPmPaFn3y7E847kJljWf0kdGLaj1SBUOl17WMYeGdYnTLdnpbjsY13SOK5d0syU98OM3VXZvlRwwyUba0dREZXdK5d1ybPS7rgwPrtAR2yUnE0_euTazi8ARK1YRfI1yrzK77pCo-aiHFZ8.e9ENpWiTv2ja0CoHjma8dX-y1zOj0GR5pzb6OTLePV8&dib_tag=se&keywords=ysky%2Bphone%2Block%2Bbox&qid=1750376730&sprefix=ysky%2B%2Caps%2C107&sr=8-1-spons&sp_csd=d2lkZ2V0TmFtZT1zcF9hdGY&th=1",
+          "type": "url"
+        },
+        {
+          "id": "81995224-2145-4e6c-adef-8e2ab7f1ee7b",
+          "content": "https://mindless-toys.com/products/methaphone-a-mobile-detox-device",
+          "type": "url"
+        },
+        {
+          "id": "3615487f-fd6c-4f7e-a925-041888b003d3",
+          "content": "https://kami.so/",
+          "type": "url"
+        },
+        {
+          "id": "5216d488-caf1-441d-a1e3-b1f8e592d852",
+          "content": "https://www.thelightphone.com/",
+          "type": "url"
+        },
+        {
+          "id": "0565084e-5acb-4c4d-b207-63c28a0b85c6",
+          "content": "https://www.are.na/connie/offline-b-hamwcpw28",
+          "type": "url"
+        }
+      ],
+      "type": "map",
+      "mapPoints": [
+        {
+          "refId": "3615487f-fd6c-4f7e-a925-041888b003d3",
+          "x": 81.97278911564626,
+          "y": 58.60262008733624
+        },
+        {
+          "refId": "81995224-2145-4e6c-adef-8e2ab7f1ee7b",
+          "x": 82.50652741514361,
+          "y": 39.03930131004367
+        },
+        {
+          "refId": "5216d488-caf1-441d-a1e3-b1f8e592d852",
+          "x": 95.74829931972789,
+          "y": 66.11353711790393
+        }
+      ],
+      "mapAxisX": "hello",
+      "mapAxisY": "hello",
+      "mapAxisXLow": "digital",
+      "mapAxisXHigh": "physical",
+      "mapAxisYLow": "complex",
+      "mapAxisYHigh": "simple"
+    }
+  ]
+}

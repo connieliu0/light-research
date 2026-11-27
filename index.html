@@ -62,6 +62,10 @@
       padding: 0;
     }
 
+    .middle-panel.drop-active {
+      background: rgba(0, 0, 0, 0.04);
+    }
+
     .middle-panel > * {
       opacity: 0;
       transition: opacity 0.1s ease;
@@ -766,8 +770,10 @@
           <span style="display:flex; gap:12px; margin-left:auto; align-items:center;">
             <span class="publish-actions">
               <button type="button" class="publish-btn" id="publish-outline-btn" onclick="publishOutline()">publish ↗</button>
+              <span class="publish-sep" id="publish-sep" aria-hidden="true" style="display:none">·</span>
+              <button type="button" class="publish-btn" id="copy-outline-link-btn" onclick="copyPublishedLink('outline')" style="display:none">copy link</button>
               <span class="publish-sep" aria-hidden="true">·</span>
-              <button type="button" class="publish-btn" id="copy-outline-link-btn" onclick="copyPublishedLink('outline')">copy link</button>
+              <a class="publish-btn icon-btn" href="/gallery.html" target="_blank" rel="noopener" data-tooltip="gallery" aria-label="gallery" style="text-decoration:none;">✎</a>
             </span>
           </span>
         </div>
@@ -941,19 +947,381 @@
       await store.put({ id: 'sessions', sessions: sessions, currentSessionIndex: currentSessionIndex });
     }
 
-    function createDefaultSession() {
-      return {
-        name: 'Session 1',
-        type: 'outline',
-        lines: [
-          { id: uuid(), text: 'this is an outine', indent: 0, referenceIds: [] },
-          { id: uuid(), text: 'you can indent here for sub points', indent: 1, referenceIds: [] }
+    const DEFAULT_SESSIONS = [
+      {
+        "name": "Session 1",
+        "lines": [
+          {
+            "id": "836c1a6b-ca9c-4d57-884b-62b668e1a867",
+            "text": "this is an outine",
+            "referenceIds": []
+          },
+          {
+            "id": "bbc51141-f167-40ff-8e07-4823355bee2d",
+            "text": "you can indent here for sub points (press tab)",
+            "indent": 1,
+            "referenceIds": []
+          },
+          {
+            "id": "d1c67b3b-80a7-4b71-baf3-f5743e3ce4ce",
+            "text": "and enter a new line by pressing enter",
+            "indent": 2,
+            "referenceIds": []
+          },
+          {
+            "id": "54799417-ea16-4a5d-bb37-a9a00f219aa0",
+            "text": "you can move references attached here back to unsorted",
+            "indent": 2,
+            "referenceIds": [
+              "62d5bd96-4382-4734-bdf9-63592b784037"
+            ]
+          },
+          {
+            "id": "a411b8f3-f241-474e-b79e-cdb92164b944",
+            "text": "it's local to your browser, and the session only disappears if you clear your cookies",
+            "referenceIds": []
+          },
+          {
+            "id": "71e40386-37dc-4e97-9a2e-f2552ff1cffb",
+            "text": "you can rename your sessions below",
+            "indent": 0,
+            "referenceIds": []
+          },
+          {
+            "id": "0504baff-46e1-434e-8c7c-df0f144c1377",
+            "text": "I've also included an example session as another tab",
+            "indent": 1,
+            "referenceIds": []
+          },
+          {
+            "id": "6413d3c0-0890-4870-b4ff-b51b04409817",
+            "text": "if you want to send this outline to someone, publish it as a link",
+            "indent": 0,
+            "referenceIds": []
+          },
+          {
+            "id": "be51a625-db15-4da5-9737-2049cb78e1ec",
+            "text": "(or if you want to publish it to the public gallery)",
+            "indent": 1,
+            "referenceIds": []
+          },
+          {
+            "id": "64ee1079-b8d9-4036-87e8-0fa08974f94a",
+            "text": "you can also download it as a JSON and reupload it to this website",
+            "indent": 1,
+            "referenceIds": []
+          },
+          {
+            "id": "147a0035-a4fc-42fc-8a18-ccc8735b9b70",
+            "text": "the ? has more details on all the actions",
+            "indent": 1,
+            "referenceIds": []
+          },
+          {
+            "id": "ba7adb75-fd84-419a-b3b1-fe9d590f21ae",
+            "text": "",
+            "indent": 0,
+            "referenceIds": []
+          }
         ],
-        references: [
-          { id: uuid(), content: 'import your are.na links here', type: 'text' },
-          { id: uuid(), content: 'then drag them to your outline', type: 'text' }
-        ]
-      };
+        "references": [
+          {
+            "id": "62d5bd96-4382-4734-bdf9-63592b784037",
+            "content": "this is a test reference",
+            "type": "text"
+          },
+          {
+            "id": "9b36c0d1-de18-465b-943f-87b2e98cb997",
+            "content": "import your are.na links here",
+            "type": "text"
+          },
+          {
+            "id": "b9ab4ac3-d10c-4657-bb16-15b09693f3c5",
+            "content": "then drag them to your outline",
+            "type": "text"
+          }
+        ],
+        "type": "outline",
+        "published": {
+          "outline": "TkZwXJ4R"
+        },
+        "publishedId": "TkZwXJ4R",
+        "publishedType": "outline"
+      },
+      {
+        "name": "Example Outline",
+        "lines": [
+          {
+            "id": "6fbb108b-6dbe-462d-ba07-8879880a888c",
+            "text": "Below is a sample outline I wrote for&nbsp;https://waves.connie.surf/p/small-networks about inprogress.works",
+            "indent": 0,
+            "referenceIds": []
+          },
+          {
+            "id": "7460d475-6587-4b77-bafa-2981a154ed5a",
+            "text": "Feature mechanics of inprogress.works that allowed what I believed in",
+            "referenceIds": []
+          },
+          {
+            "id": "3b1c4c57-175d-4d7f-b666-7d8104bff327",
+            "text": "hyperspecificity in social apps but broadness in the category",
+            "referenceIds": [
+              "8add983c-86ba-4634-a56c-3fff03d786e0"
+            ],
+            "indent": 1
+          },
+          {
+            "id": "2d7bbbd1-df00-4075-b7d2-9abd8234affb",
+            "text": "I think another underdiscussed is the accessibility to the world / tied in to real worldness",
+            "referenceIds": [
+              "fe78c4c6-b1a7-4815-8b32-68f6416a046b"
+            ]
+          },
+          {
+            "id": "55ea00de-72a5-4ff6-ab6d-4d2ff6c5b98f",
+            "text": "distribution to people you don\u2019t know",
+            "referenceIds": [],
+            "indent": 1
+          },
+          {
+            "id": "42f0f5f5-5412-4689-abb3-c356ac6e3ecf",
+            "text": "how do people find things?",
+            "referenceIds": [
+              "e5c486c6-8ecf-4c89-96ab-cb9d443ca908",
+              "230c1e6b-98d7-49af-a876-17c53480768e"
+            ],
+            "indent": 1
+          },
+          {
+            "id": "49b517df-8dd9-48f4-821e-53559c46b20d",
+            "text": "the algo works and doesn\u2019t work - going viral on twitter / instagram in order to promote IPW",
+            "referenceIds": [
+              "c56029fd-4982-451f-a311-58284a5fd668",
+              "fd8e9685-2812-4a5d-8c05-13a7f895cfe3",
+              "c59cb49e-c850-4871-b9d4-db444bf4538d",
+              "b2c99726-fb48-47c7-bc9f-2099759a3513"
+            ],
+            "indent": 1
+          },
+          {
+            "id": "f446ca71-2263-462f-92fc-a29ddc2a628d",
+            "text": "platform capitalism...",
+            "indent": 2,
+            "referenceIds": [
+              "264c4f93-bce6-4e70-a2f0-f01728640d66",
+              "68e3adb3-594c-4d24-9189-bcf837a01df1"
+            ]
+          },
+          {
+            "id": "91cd978e-6ecd-4650-ad85-8dedeafff8a1",
+            "text": "but the funnel is the algo \u2192 curated lists \u2192 etc",
+            "referenceIds": []
+          },
+          {
+            "id": "55154f9f-1831-43a9-8f3d-22d276821c02",
+            "text": "Most small networks are reflections of the real world, but not of the whole world",
+            "referenceIds": [
+              "c472de5b-0329-425e-ba19-d6c32864289a",
+              "1af3f915-1722-464a-bf5b-0e0d222c24bd",
+              "acce5f52-a11b-4718-b61a-953eb8b13db6",
+              "60213be3-18ec-4754-8061-2ad123c8d59a",
+              "d1ff5468-4f98-4d8d-ba44-fd01467eeb7a",
+              "19858979-a26f-411e-8c36-4b37ab47d65a",
+              "6f5a1a36-b75e-4958-8288-c645f259bfa8"
+            ],
+            "indent": 1
+          },
+          {
+            "id": "2dcc4f4e-24a8-4e50-aadd-49ddd4042f11",
+            "text": "moving to cities w creative tech i could create my own community from myself but if i lived in a remote place then i\u2019d rely on the public forums of the internet much more",
+            "referenceIds": [],
+            "indent": 2
+          },
+          {
+            "id": "39bf5c2a-b8f5-4a8e-a7d5-1a6e78fe4c13",
+            "text": "a lot of small networks are rooted in real life",
+            "indent": 2,
+            "referenceIds": [
+              "1b3c0924-38a7-41ff-b742-d47a412df769",
+              "5c0282b0-2ea4-4c0c-b8c6-5d3b1c3e9b14"
+            ]
+          },
+          {
+            "id": "5489d8cc-a744-44d4-828f-e49414265ce9",
+            "text": "I\u2019m interested in bsky / anisota - I wonder when it\u2019ll emerge in a legible way - something my non tech friends are aligned with",
+            "referenceIds": [
+              "9769773f-6980-48b2-a0b7-e3d95697d727",
+              "66a4232a-0211-4b59-8afb-a9feb7c8751a"
+            ]
+          },
+          {
+            "id": "a06dd9d6-1333-4a2a-8002-2c83ca97f879",
+            "text": "Checking social media is simply not a big part of their day",
+            "referenceIds": []
+          },
+          {
+            "id": "1fda226c-47f0-4dff-b0ba-04316ad3e071",
+            "text": "Can we truly leave big social networks?",
+            "indent": 0,
+            "referenceIds": [
+              "668c9ed8-6804-42f4-997b-0090fece5ff7",
+              "cc38cabe-dcf6-4b5c-9442-5fa480382b07",
+              "48670f35-0423-4377-819c-c8d298d7a0b0"
+            ]
+          },
+          {
+            "id": "29418d08-21c7-43f9-bf19-fafe42109d2c",
+            "text": "Conclusion: longetivity - I\u2019ve been thinking of it as a place an idea, like stores nothing lasts forever but I hope it leaves an impact on you",
+            "referenceIds": []
+          },
+          {
+            "id": "5f7a012d-490b-4695-b8fb-903f75a54f12",
+            "text": "it's like a park that exists",
+            "indent": 1,
+            "referenceIds": [
+              "645ed3b8-8dd2-421d-8d72-75f8a9604285"
+            ]
+          },
+          {
+            "id": "7221fed2-432e-4d12-8a7c-6eca528944eb",
+            "text": "",
+            "indent": 0,
+            "referenceIds": []
+          }
+        ],
+        "references": [
+          {
+            "id": "9769773f-6980-48b2-a0b7-e3d95697d727",
+            "content": "https://bsky.app/profile/anisota.net",
+            "type": "url"
+          },
+          {
+            "id": "264c4f93-bce6-4e70-a2f0-f01728640d66",
+            "content": "https://attachments.are.na/3124352/7a36bb78d1a88fc8c56df51697b977c7.pdf?1543575237",
+            "type": "url"
+          },
+          {
+            "id": "668c9ed8-6804-42f4-997b-0090fece5ff7",
+            "content": "https://www.wrecka.ge/against-the-dark-forest/#:~:text=So%20what%20about,the%20Internet%2C%20maybe.",
+            "type": "url"
+          },
+          {
+            "id": "cc38cabe-dcf6-4b5c-9442-5fa480382b07",
+            "content": "https://unplatform.fromthesuperhighway.com/",
+            "type": "url"
+          },
+          {
+            "id": "fe78c4c6-b1a7-4815-8b32-68f6416a046b",
+            "content": "https://www.ystrickler.com/unscale-the-internet/#:~:text=These%20are%20the,been%20tweeting%20again.",
+            "type": "url"
+          },
+          {
+            "id": "e5c486c6-8ecf-4c89-96ab-cb9d443ca908",
+            "content": "https://howdidyoufind.me/",
+            "type": "url"
+          },
+          {
+            "id": "8add983c-86ba-4634-a56c-3fff03d786e0",
+            "content": "https://www.earlymagazine.com/articles/can-the-internet-feel-better#:~:text=There%27s%20definitely%20copies,we%20ask%20why.",
+            "type": "url"
+          },
+          {
+            "id": "66a4232a-0211-4b59-8afb-a9feb7c8751a",
+            "content": "https://bsky.app/profile/anisota.net",
+            "type": "url"
+          },
+          {
+            "id": "68e3adb3-594c-4d24-9189-bcf837a01df1",
+            "content": "Instagram serves a lot of different purposes that it was never made for. It's become the mutual aid space, the mall, the community forum, the therapy couch. And it's failing at all of it. People are feeling unseen in so many different ways.&nbsp;",
+            "type": "text"
+          },
+          {
+            "id": "acce5f52-a11b-4718-b61a-953eb8b13db6",
+            "content": "https://meetinghouse.cc/",
+            "type": "url"
+          },
+          {
+            "id": "c472de5b-0329-425e-ba19-d6c32864289a",
+            "content": "https://cyberspace.online/",
+            "type": "url"
+          },
+          {
+            "id": "230c1e6b-98d7-49af-a876-17c53480768e",
+            "content": "thinking also about large networks. people finding each other in nyc there are so many of these apps now why https://www.kndrd.com/",
+            "type": "text"
+          },
+          {
+            "id": "1af3f915-1722-464a-bf5b-0e0d222c24bd",
+            "content": "https://www.2000.town/",
+            "type": "url"
+          },
+          {
+            "id": "60213be3-18ec-4754-8061-2ad123c8d59a",
+            "content": "https://streams.place/",
+            "type": "url"
+          },
+          {
+            "id": "d1ff5468-4f98-4d8d-ba44-fd01467eeb7a",
+            "content": "https://midnight.pub/",
+            "type": "url"
+          },
+          {
+            "id": "48670f35-0423-4377-819c-c8d298d7a0b0",
+            "content": "https://www.earlymagazine.com/articles/can-the-internet-feel-better",
+            "type": "url"
+          },
+          {
+            "id": "b2c99726-fb48-47c7-bc9f-2099759a3513",
+            "content": "https://x.com/_waleedshahid/status/1902913741651345440/photo/1",
+            "type": "url"
+          },
+          {
+            "id": "19858979-a26f-411e-8c36-4b37ab47d65a",
+            "content": "https://goodsong.club/",
+            "type": "url"
+          },
+          {
+            "id": "c59cb49e-c850-4871-b9d4-db444bf4538d",
+            "content": "https://www.ystrickler.com/the-dark-forest-theory-of-the-internet/",
+            "type": "url"
+          },
+          {
+            "id": "c56029fd-4982-451f-a311-58284a5fd668",
+            "content": "https://www.dazeddigital.com/life-culture/article/66029/1/social-media-death-spiral-twitter-x-tiktok-instagram-elon-musk-mark-zuckerberg",
+            "type": "url"
+          },
+          {
+            "id": "fd8e9685-2812-4a5d-8c05-13a7f895cfe3",
+            "content": "https://www.npr.org/2024/10/22/nx-s1-5156184/elon-musk-trump-election-x-twitter",
+            "type": "text"
+          },
+          {
+            "id": "5c0282b0-2ea4-4c0c-b8c6-5d3b1c3e9b14",
+            "content": "https://www.iloveleejoo.com/index.html",
+            "type": "url"
+          },
+          {
+            "id": "645ed3b8-8dd2-421d-8d72-75f8a9604285",
+            "content": "https://special.fish/",
+            "type": "url"
+          },
+          {
+            "id": "1b3c0924-38a7-41ff-b742-d47a412df769",
+            "content": "https://andys.world/",
+            "type": "url"
+          },
+          {
+            "id": "6f5a1a36-b75e-4958-8288-c645f259bfa8",
+            "content": "http://petals.network/",
+            "type": "url"
+          }
+        ],
+        "type": "outline"
+      }
+    ];
+
+    function createDefaultSessions() {
+      return JSON.parse(JSON.stringify(DEFAULT_SESSIONS));
     }
 
     async function loadData() {
@@ -974,13 +1342,13 @@
                   currentSessionIndex: 0
                 });
               } else {
-                resolve({ sessions: [createDefaultSession()], currentSessionIndex: 0 });
+                resolve({ sessions: createDefaultSessions(), currentSessionIndex: 0 });
               }
             };
-            oldRequest.onerror = () => resolve({ sessions: [createDefaultSession()], currentSessionIndex: 0 });
+            oldRequest.onerror = () => resolve({ sessions: createDefaultSessions(), currentSessionIndex: 0 });
           }
         };
-        request.onerror = () => resolve({ sessions: [createDefaultSession()], currentSessionIndex: 0 });
+        request.onerror = () => resolve({ sessions: createDefaultSessions(), currentSessionIndex: 0 });
       });
     }
 
@@ -1050,11 +1418,12 @@
     function updatePublishCopyButtons() {
       const session = getCurrentSession();
       const outlineBtn = document.getElementById('copy-outline-link-btn');
-      if (outlineBtn) {
-        const hasOutlineLink = !!getSessionPublishedId(session, 'outline');
-        outlineBtn.disabled = !hasOutlineLink;
-        outlineBtn.style.color = hasOutlineLink ? '' : '#ddd';
-      }
+      const sep = document.getElementById('publish-sep');
+      const pubBtn = document.getElementById('publish-outline-btn');
+      const hasOutlineLink = !!getSessionPublishedId(session, 'outline');
+      if (outlineBtn) outlineBtn.style.display = hasOutlineLink ? '' : 'none';
+      if (sep) sep.style.display = hasOutlineLink ? '' : 'none';
+      if (pubBtn) pubBtn.textContent = hasOutlineLink ? 'update link ↗' : 'publish ↗';
     }
 
     async function copyPublishedLink(type) {
@@ -1923,6 +2292,39 @@
       updateViewForSession();
     }
 
+    // Attached references panel drop target (drag pile refs onto the open selected line)
+    (function () {
+      const panel = document.getElementById('middle-panel');
+      const isPileDrag = (e) => panel.classList.contains('expanded') && selectedLineId &&
+        !e.dataTransfer.types.includes('application/attached-ref') &&
+        !e.dataTransfer.types.includes('application/line-id') &&
+        e.dataTransfer.types.includes('text/plain');
+      panel.addEventListener('dragover', (e) => {
+        if (!isPileDrag(e)) return;
+        e.preventDefault();
+        panel.classList.add('drop-active');
+      });
+      panel.addEventListener('dragleave', (e) => {
+        if (!panel.contains(e.relatedTarget)) panel.classList.remove('drop-active');
+      });
+      panel.addEventListener('drop', (e) => {
+        panel.classList.remove('drop-active');
+        if (!isPileDrag(e)) return;
+        const refId = e.dataTransfer.getData('text/plain');
+        const session = getCurrentSession();
+        if (!session.references.some(r => r.id === refId)) return;
+        e.preventDefault();
+        const line = session.lines.find(l => l.id === selectedLineId);
+        if (!line) return;
+        if (!line.referenceIds) line.referenceIds = [];
+        if (!line.referenceIds.includes(refId)) line.referenceIds.push(refId);
+        saveData();
+        renderLines();
+        renderReferences();
+        renderAttachedRefs();
+      });
+    })();
+
     // Refs container drop target (for dragging attached refs back to pile)
     document.getElementById('refs-container').addEventListener('dragover', (e) => {
       if (e.dataTransfer.types.includes('application/attached-ref')) {
@@ -2302,9 +2704,7 @@
       if (!localStorage.getItem('defaultSeeded')) {
         const s = sessions[0];
         if (sessions.length === 1 && s && !s.type && (!s.lines || s.lines.length === 0) && (!s.references || s.references.length === 0)) {
-          const seeded = createDefaultSession();
-          seeded.name = s.name || seeded.name;
-          sessions[0] = seeded;
+          sessions = createDefaultSessions();
           await saveData();
         }
         localStorage.setItem('defaultSeeded', '1');

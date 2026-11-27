@@ -1,0 +1,115 @@
+{
+  "sessions": [
+    {
+      "name": "Session 1",
+      "lines": [],
+      "references": [],
+      "type": "map",
+      "mapPoints": [],
+      "mapAxisXLow": "",
+      "mapAxisXHigh": "",
+      "mapAxisYLow": "",
+      "mapAxisYHigh": ""
+    },
+    {
+      "name": "Session 2",
+      "lines": [
+        {
+          "id": "836c1a6b-ca9c-4d57-884b-62b668e1a867",
+          "text": "this is an outine",
+          "referenceIds": []
+        },
+        {
+          "id": "bbc51141-f167-40ff-8e07-4823355bee2d",
+          "text": "you can indent here for sub points (press tab)",
+          "indent": 1,
+          "referenceIds": []
+        },
+        {
+          "id": "d1c67b3b-80a7-4b71-baf3-f5743e3ce4ce",
+          "text": "and enter a new line by pressing enter",
+          "indent": 2,
+          "referenceIds": []
+        },
+        {
+          "id": "54799417-ea16-4a5d-bb37-a9a00f219aa0",
+          "text": "you can move references attached here back to unsorted",
+          "indent": 2,
+          "referenceIds": [
+            "62d5bd96-4382-4734-bdf9-63592b784037"
+          ]
+        },
+        {
+          "id": "a411b8f3-f241-474e-b79e-cdb92164b944",
+          "text": "it's local to your browser, and the session only disappears if you clear your cookies",
+          "referenceIds": []
+        },
+        {
+          "id": "71e40386-37dc-4e97-9a2e-f2552ff1cffb",
+          "text": "you can rename your sessions below",
+          "indent": 0,
+          "referenceIds": []
+        },
+        {
+          "id": "0504baff-46e1-434e-8c7c-df0f144c1377",
+          "text": "I've also included an example session as another tab",
+          "indent": 1,
+          "referenceIds": []
+        },
+        {
+          "id": "6413d3c0-0890-4870-b4ff-b51b04409817",
+          "text": "if you want to send this outline to someone, publish it as a link",
+          "indent": 0,
+          "referenceIds": []
+        },
+        {
+          "id": "be51a625-db15-4da5-9737-2049cb78e1ec",
+          "text": "(or if you want to publish it to the public gallery)",
+          "indent": 1,
+          "referenceIds": []
+        },
+        {
+          "id": "64ee1079-b8d9-4036-87e8-0fa08974f94a",
+          "text": "you can also download it as a JSON and reupload it to this website",
+          "indent": 1,
+          "referenceIds": []
+        },
+        {
+          "id": "147a0035-a4fc-42fc-8a18-ccc8735b9b70",
+          "text": "the ? has more details on all the actions",
+          "indent": 1,
+          "referenceIds": []
+        },
+        {
+          "id": "ba7adb75-fd84-419a-b3b1-fe9d590f21ae",
+          "text": "",
+          "indent": 0,
+          "referenceIds": []
+        }
+      ],
+      "references": [
+        {
+          "id": "62d5bd96-4382-4734-bdf9-63592b784037",
+          "content": "this is a test reference",
+          "type": "text"
+        },
+        {
+          "id": "9b36c0d1-de18-465b-943f-87b2e98cb997",
+          "content": "import your are.na links here",
+          "type": "text"
+        },
+        {
+          "id": "b9ab4ac3-d10c-4657-bb16-15b09693f3c5",
+          "content": "then drag them to your outline",
+          "type": "text"
+        }
+      ],
+      "type": "outline",
+      "published": {
+        "outline": "TkZwXJ4R"
+      },
+      "publishedId": "TkZwXJ4R",
+      "publishedType": "outline"
+    }
+  ]
+}
