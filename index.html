@@ -54,14 +54,6 @@
       border-right: 0.5px dashed #ccc;
     }
 
-    .left-panel:has(.map-view.active) {
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      padding-top: 0;
-      padding-bottom: 44px;
-    }
-
     .middle-panel {
       width: 0;
       overflow: hidden;
@@ -621,364 +613,6 @@
       display: none;
     }
 
-    /* Empty state chooser */
-    .empty-state-chooser {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      height: calc(100% - 60px);
-      padding: 40px 20px;
-    }
-
-    .empty-state-title {
-      font-size: 14px;
-      color: #999;
-      margin-bottom: 24px;
-      font-style: italic;
-    }
-
-    .empty-state-options {
-      display: flex;
-      gap: 20px;
-    }
-
-    .empty-state-option {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 24px 32px;
-      border: 2px dashed #ccc;
-      cursor: pointer;
-      transition: border-color 0.15s, background 0.15s;
-      min-width: 140px;
-    }
-
-    .empty-state-option:hover {
-      border-color: #888;
-      background: rgba(0,0,0,0.02);
-    }
-
-    .empty-state-option-icon {
-      font-size: 32px;
-      margin-bottom: 12px;
-      color: #999;
-    }
-
-    .empty-state-option-label {
-      font-size: 14px;
-      color: #666;
-    }
-
-    .empty-state-option-desc {
-      font-size: 11px;
-      color: #aaa;
-      margin-top: 6px;
-      text-align: center;
-    }
-
-    /* Map view */
-    .map-view {
-      display: none;
-      flex-direction: column;
-      flex: 1;
-      min-height: 0;
-    }
-
-    .map-view.active {
-      display: flex;
-    }
-
-    .map-view .panel-title {
-      padding-top: 24px;
-      flex-shrink: 0;
-    }
-
-    .map-axis-input {
-      position: absolute;
-      font-family: inherit;
-      font-size: 11px;
-      color: #666;
-      border: none;
-      border-bottom: 1px dashed transparent;
-      background: rgba(255,254,249,0.9);
-      outline: none;
-      padding: 2px 6px;
-      text-align: center;
-      z-index: 2;
-    }
-
-    .map-axis-input::placeholder {
-      color: #bbb;
-      font-style: italic;
-    }
-
-    .map-axis-input:hover,
-    .map-axis-input:focus {
-      border-bottom-color: #ccc;
-    }
-
-    .map-axis-input-x-low {
-      left: 20px;
-      top: calc(50% + 6px);
-      width: 100px;
-      text-align: left;
-    }
-
-    .map-axis-input-x-high {
-      right: 20px;
-      top: calc(50% + 6px);
-      width: 100px;
-      text-align: right;
-    }
-
-    .map-axis-input-y-low {
-      left: calc(50% - 6px);
-      top: 12px;
-      transform: translateX(-100%);
-      width: 100px;
-      text-align: right;
-    }
-
-    .map-axis-input-y-high {
-      left: calc(50% - 6px);
-      bottom: 12px;
-      transform: translateX(-100%);
-      width: 100px;
-      text-align: right;
-    }
-
-    .map-scroll-area {
-      flex: 1;
-      min-height: 0;
-      overflow: hidden;
-    }
-
-    .map-container {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      min-height: 100%;
-      background-color: transparent;
-    }
-
-    .map-container.dragover {
-      background-color: rgba(0, 0, 0, 0.02);
-    }
-
-    /* Map axes */
-    .map-axis-x {
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: 50%;
-      height: 1px;
-      background: #ccc;
-      pointer-events: none;
-    }
-
-    .map-axis-y {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 50%;
-      width: 1px;
-      background: #ccc;
-      pointer-events: none;
-    }
-
-
-    /* Map point card */
-    .map-point {
-      position: absolute;
-      transform: translate(-50%, -50%);
-      cursor: grab;
-      z-index: 1;
-      width: 180px;
-      max-height: 120px;
-      background: #fffef9;
-      border: 1px solid #ddd;
-      border-radius: 4px;
-      padding: 7px 9px;
-      overflow: hidden;
-    }
-
-    .map-point:hover {
-      max-height: none;
-      overflow: visible;
-    }
-
-    .map-point:active {
-      cursor: grabbing;
-    }
-
-    .map-point.dragging {
-      opacity: 0.9;
-    }
-
-    .map-point-title {
-      font-size: 10px;
-      font-weight: 500;
-      color: #333;
-      line-height: 1.25;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      word-break: break-word;
-    }
-
-    .map-point-title a,
-    .map-point-subtitle a {
-      color: inherit;
-      text-decoration: none;
-      cursor: pointer;
-    }
-
-    .map-point:has(.map-point-title:hover) .map-point-title a,
-    .map-point:has(.map-point-title:hover) .map-point-subtitle a,
-    .map-point:has(.map-point-subtitle:hover) .map-point-title a,
-    .map-point:has(.map-point-subtitle:hover) .map-point-subtitle a {
-      text-decoration: underline;
-    }
-
-    .map-point-subtitle {
-      font-size: 9px;
-      color: #888;
-      margin-top: 2px;
-      line-height: 1.25;
-      display: -webkit-box;
-      -webkit-line-clamp: 6;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      word-break: break-word;
-    }
-
-    .map-point:hover .map-point-title,
-    .map-point:hover .map-point-subtitle {
-      display: block;
-      -webkit-line-clamp: unset;
-      word-break: break-word;
-    }
-
-    .map-point-image {
-      display: block;
-      max-width: 100%;
-      width: auto;
-      height: auto;
-      margin: 0 auto;
-      object-fit: contain;
-      border-radius: 2px;
-    }
-
-    .map-point.map-point--image {
-      padding: 6px;
-      width: auto;
-      min-width: 60px;
-      max-width: 200px;
-      max-height: none;
-      overflow: visible;
-      cursor: zoom-in;
-    }
-
-    .map-point.map-point--image.dragging {
-      cursor: grabbing;
-    }
-
-    /* Image lightbox overlay */
-    .map-image-lightbox {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      z-index: 9999;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity 0.2s ease, visibility 0.2s ease;
-    }
-
-    .map-image-lightbox.active {
-      opacity: 1;
-      visibility: visible;
-    }
-
-    .map-image-lightbox-backdrop {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(255, 254, 249, 0.85);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-    }
-
-    .map-image-lightbox-content {
-      position: relative;
-      max-width: 90vw;
-      max-height: 90vh;
-      z-index: 1;
-    }
-
-    .map-image-lightbox-content img {
-      display: block;
-      max-width: 90vw;
-      max-height: 90vh;
-      object-fit: contain;
-      border-radius: 4px;
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
-    }
-
-    .map-point-delete {
-      position: absolute;
-      top: 0;
-      right: 0;
-      width: 18px;
-      height: 18px;
-      border: none;
-      border-left: 1px solid #ddd;
-      border-bottom: 1px solid #ddd;
-      border-radius: 0 3px 0 0;
-      background: #fffef9;
-      color: #ccc;
-      font-size: 12px;
-      line-height: 1;
-      padding: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      opacity: 0;
-      transition: opacity 0.15s, color 0.15s;
-    }
-
-    .map-point:hover .map-point-delete {
-      opacity: 1;
-    }
-
-    .map-point-delete:hover {
-      color: #666;
-    }
-
-    .map-drop-hint {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      font-size: 14px;
-      color: #bbb;
-      font-style: italic;
-      pointer-events: none;
-    }
-
-    .map-container.has-points .map-drop-hint {
-      display: none;
-    }
-
     /* Outline view toggle */
     .outline-view {
       display: block;
@@ -1119,48 +753,17 @@
         right: 50%;
       }
 
-      .map-scroll-area {
-        overflow: auto;
-        -webkit-overflow-scrolling: touch;
-        overscroll-behavior: contain;
-      }
-
-      .map-container {
-        min-width: 640px;
-        min-height: 520px;
-        width: max(100%, 640px);
-        height: max(100%, 520px);
-      }
     }
   </style>
 </head>
 <body>
   <div class="container">
     <div class="panel left-panel">
-      <!-- Empty state chooser -->
-      <div class="empty-state-chooser" id="empty-state-chooser" style="display:none;">
-        <div class="empty-state-title">Choose a view type for this session</div>
-        <div class="empty-state-options">
-          <div class="empty-state-option" onclick="setSessionType('outline')">
-            <div class="empty-state-option-icon">≡</div>
-            <div class="empty-state-option-label">Outline</div>
-            <div class="empty-state-option-desc">Hierarchical list<br>with indentation</div>
-          </div>
-          <div class="empty-state-option" onclick="setSessionType('map')">
-            <div class="empty-state-option-icon">◎</div>
-            <div class="empty-state-option-label">Map</div>
-            <div class="empty-state-option-desc">2D plot with<br>X and Y axes</div>
-          </div>
-        </div>
-      </div>
-
       <!-- Outline view -->
       <div class="outline-view" id="outline-view">
         <div class="panel-title">
           <span>Outline</span>
           <span style="display:flex; gap:12px; margin-left:auto; align-items:center;">
-            <button type="button" class="icon-btn" onclick="exportOutlineHtml()" data-tooltip="HTML" style="font-family:ui-monospace,monospace;">&lt;/&gt;</button>
-            <button type="button" class="icon-btn" onclick="exportOutlineHtmlTable()" data-tooltip="table">▦</button>
             <span class="publish-actions">
               <button type="button" class="publish-btn" id="publish-outline-btn" onclick="publishOutline()">publish ↗</button>
               <span class="publish-sep" aria-hidden="true">·</span>
@@ -1171,41 +774,6 @@
         <div id="lines-container"></div>
         <div class="add-line-btn" onclick="addLine()">+ Add line</div>
       </div>
-
-      <!-- Map view -->
-      <div class="map-view" id="map-view">
-        <div class="panel-title">
-          <span>Map</span>
-          <span style="display:flex; gap:12px; margin-left:auto; align-items:center;">
-            <span class="publish-actions">
-              <button type="button" class="publish-btn" id="publish-map-btn" onclick="publishMap()">publish ↗</button>
-              <span class="publish-sep" aria-hidden="true">·</span>
-              <button type="button" class="publish-btn" id="copy-map-link-btn" onclick="copyPublishedLink('map')">copy link</button>
-            </span>
-          </span>
-        </div>
-        <div class="map-scroll-area">
-          <div class="map-container" id="map-container">
-            <div class="map-axis-x"></div>
-            <div class="map-axis-y"></div>
-            <input type="text" class="map-axis-input map-axis-input-x-low" id="map-x-low-label" placeholder="Low X..." oninput="saveMapAxisLabels()">
-            <input type="text" class="map-axis-input map-axis-input-x-high" id="map-x-high-label" placeholder="High X..." oninput="saveMapAxisLabels()">
-            <input type="text" class="map-axis-input map-axis-input-y-low" id="map-y-low-label" placeholder="Low Y..." oninput="saveMapAxisLabels()">
-            <input type="text" class="map-axis-input map-axis-input-y-high" id="map-y-high-label" placeholder="High Y..." oninput="saveMapAxisLabels()">
-            <div class="map-drop-hint">Drop references here to plot</div>
-            <div id="map-points"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Image lightbox for map images -->
-    <div class="map-image-lightbox" id="map-image-lightbox">
-      <div class="map-image-lightbox-backdrop" onclick="closeImageLightbox()"></div>
-      <div class="map-image-lightbox-content">
-        <img id="map-image-lightbox-img" src="" alt="Image preview">
-      </div>
-    </div>
 
     <div class="panel middle-panel" id="middle-panel">
       <div class="panel-title" id="middle-panel-title">Attached References</div>
@@ -1255,14 +823,6 @@
         <!-- Second column: after border-top -->
         <table style="width:50%;border-collapse:collapse;font-size:13px;color:#555;">
           <tbody>
-            <tr>
-              <td style="padding:5px 0;color:#999;width:48px;font-family:ui-monospace,monospace;">&lt;/&gt;</td>
-              <td style="padding:5px 0;">export outline as HTML</td>
-            </tr>
-            <tr>
-              <td style="padding:5px 0;color:#999;width:48px;">▦</td>
-              <td style="padding:5px 0;">export outline as HTML table</td>
-            </tr>
             <tr>
               <td style="padding:5px 0;color:#999;width:48px;">publish ↗</td>
               <td style="padding:5px 0;">publish outline as link</td>
@@ -1463,50 +1023,7 @@
       return sessions[currentSessionIndex] || { lines: [], references: [] };
     }
 
-    // Session type management (outline vs map)
-    function isSessionEmpty(session) {
-      const s = session || getCurrentSession();
-      const hasLines = s.lines && s.lines.length > 0;
-      const hasMapPoints = s.mapPoints && s.mapPoints.length > 0;
-      const hasType = s.type && s.type !== 'none';
-      return !hasLines && !hasMapPoints && !hasType;
-    }
-
-    function setSessionType(type) {
-      const session = getCurrentSession();
-      session.type = type;
-      if (type === 'map' && !session.mapPoints) {
-        session.mapPoints = [];
-        session.mapAxisXLow = '';
-        session.mapAxisXHigh = '';
-        session.mapAxisYLow = '';
-        session.mapAxisYHigh = '';
-      }
-      saveData();
-      updateViewForSession();
-    }
-
     function updateViewForSession() {
-      const session = getCurrentSession();
-      const chooser = document.getElementById('empty-state-chooser');
-      const outlineView = document.getElementById('outline-view');
-      const mapView = document.getElementById('map-view');
-
-      if (isSessionEmpty(session)) {
-        chooser.style.display = 'flex';
-        outlineView.classList.add('hidden');
-        mapView.classList.remove('active');
-      } else if (session.type === 'map') {
-        chooser.style.display = 'none';
-        outlineView.classList.add('hidden');
-        mapView.classList.add('active');
-        renderMapPoints();
-        loadMapAxisLabels();
-      } else {
-        chooser.style.display = 'none';
-        outlineView.classList.remove('hidden');
-        mapView.classList.remove('active');
-      }
       updatePublishCopyButtons();
     }
 
@@ -1532,340 +1049,26 @@
     function updatePublishCopyButtons() {
       const session = getCurrentSession();
       const outlineBtn = document.getElementById('copy-outline-link-btn');
-      const mapBtn = document.getElementById('copy-map-link-btn');
       if (outlineBtn) {
         const hasOutlineLink = !!getSessionPublishedId(session, 'outline');
         outlineBtn.disabled = !hasOutlineLink;
         outlineBtn.style.color = hasOutlineLink ? '' : '#ddd';
-      }
-      if (mapBtn) {
-        const hasMapLink = !!getSessionPublishedId(session, 'map');
-        mapBtn.disabled = !hasMapLink;
-        mapBtn.style.color = hasMapLink ? '' : '#ddd';
       }
     }
 
     async function copyPublishedLink(type) {
       const url = getPublishedUrl(type);
       if (!url) return;
-      const btnId = type === 'map' ? 'copy-map-link-btn' : 'copy-outline-link-btn';
+      const btnId = 'copy-outline-link-btn';
       const btn = document.getElementById(btnId);
       const prevText = btn.textContent;
       try {
         await navigator.clipboard.writeText(url);
-        analyticsTrack((type === 'map' ? 'Map' : 'Outline') + ' Publish Link Copied');
+        analyticsTrack('Outline Publish Link Copied');
         btn.textContent = 'copied';
         setTimeout(() => { btn.textContent = prevText; }, 1200);
       } catch (_) {
         window.prompt('Copy this link:', url);
-      }
-    }
-
-    // Map view functions
-    function loadMapAxisLabels() {
-      const session = getCurrentSession();
-      document.getElementById('map-x-low-label').value = session.mapAxisXLow || session.mapAxisX || '';
-      document.getElementById('map-x-high-label').value = session.mapAxisXHigh || '';
-      document.getElementById('map-y-low-label').value = session.mapAxisYLow || session.mapAxisY || '';
-      document.getElementById('map-y-high-label').value = session.mapAxisYHigh || '';
-    }
-
-    function saveMapAxisLabels() {
-      const session = getCurrentSession();
-      session.mapAxisXLow = document.getElementById('map-x-low-label').value;
-      session.mapAxisXHigh = document.getElementById('map-x-high-label').value;
-      session.mapAxisYLow = document.getElementById('map-y-low-label').value;
-      session.mapAxisYHigh = document.getElementById('map-y-high-label').value;
-      saveData();
-    }
-
-    function getRefTitleAndSubtitle(ref) {
-      if (!ref) return { title: 'Unknown', subtitle: '' };
-      if (ref.type === 'url') {
-        // Use fetched metadata if available
-        if (ref.metadata && ref.metadata.title) {
-          return {
-            title: ref.metadata.title.slice(0, 60),
-            subtitle: ref.metadata.description || ''
-          };
-        }
-        // Fallback to URL parsing
-        try {
-          const url = new URL(ref.content);
-          const hostname = url.hostname.replace('www.', '');
-          const path = url.pathname === '/' ? '' : url.pathname;
-          return { 
-            title: hostname, 
-            subtitle: path || url.search || ''
-          };
-        } catch (e) {
-          return { title: ref.content.slice(0, 40), subtitle: '' };
-        }
-      } else if (ref.type === 'image') {
-        return { title: 'Image', subtitle: 'uploaded' };
-      }
-      const text = ref.content || 'Text';
-      const lines = text.split('\n').filter(l => l.trim());
-      return { 
-        title: lines[0]?.slice(0, 50) || 'Text', 
-        subtitle: lines.slice(1).join(' ') || '' 
-      };
-    }
-
-    function renderMapPoints() {
-      const session = getCurrentSession();
-      const container = document.getElementById('map-container');
-      const pointsContainer = document.getElementById('map-points');
-      pointsContainer.innerHTML = '';
-
-      const points = session.mapPoints || [];
-      container.classList.toggle('has-points', points.length > 0);
-      
-      // Fetch metadata for any URL refs that don't have it yet
-      points.forEach(point => {
-        const ref = session.references.find(r => r.id === point.refId);
-        if (ref && ref.type === 'url' && !ref.metadata && !ref._fetchingMetadata) {
-          ref._fetchingMetadata = true;
-          fetchUrlMetadata(ref.content).then(metadata => {
-            delete ref._fetchingMetadata;
-            if (metadata && (metadata.title || metadata.description)) {
-              ref.metadata = metadata;
-              saveData();
-              renderMapPoints();
-            }
-          });
-        }
-      });
-
-      points.forEach((point, idx) => {
-        const ref = session.references.find(r => r.id === point.refId);
-
-        const pointEl = document.createElement('div');
-        pointEl.className = 'map-point';
-        pointEl.style.left = point.x + '%';
-        pointEl.style.top = point.y + '%';
-        pointEl.dataset.idx = idx;
-
-        // Render image or text card based on ref type
-        if (ref && ref.type === 'image') {
-          pointEl.classList.add('map-point--image');
-          const img = document.createElement('img');
-          img.className = 'map-point-image';
-          img.src = ref.content;
-          img.alt = 'Image';
-          img.draggable = false;
-          pointEl.appendChild(img);
-        } else {
-          const { title, subtitle } = getRefTitleAndSubtitle(ref);
-          
-          const titleEl = document.createElement('div');
-          titleEl.className = 'map-point-title';
-          if (ref && ref.type === 'url') {
-            const linkEl = document.createElement('a');
-            linkEl.href = ref.content;
-            linkEl.target = '_blank';
-            linkEl.rel = 'noopener noreferrer';
-            linkEl.textContent = title;
-            titleEl.appendChild(linkEl);
-          } else {
-            titleEl.textContent = title;
-          }
-          pointEl.appendChild(titleEl);
-
-          if (subtitle) {
-            const subtitleEl = document.createElement('div');
-            subtitleEl.className = 'map-point-subtitle';
-            if (ref && ref.type === 'url') {
-              const linkEl = document.createElement('a');
-              linkEl.href = ref.content;
-              linkEl.target = '_blank';
-              linkEl.rel = 'noopener noreferrer';
-              linkEl.textContent = subtitle;
-              subtitleEl.appendChild(linkEl);
-            } else {
-              subtitleEl.textContent = subtitle;
-            }
-            pointEl.appendChild(subtitleEl);
-          }
-        }
-
-        const deleteBtn = document.createElement('button');
-        deleteBtn.className = 'map-point-delete';
-        deleteBtn.textContent = '×';
-        deleteBtn.onclick = (e) => {
-          e.stopPropagation();
-          removeMapPoint(idx);
-        };
-        pointEl.appendChild(deleteBtn);
-
-        // Make draggable within map (title links open in a new tab instead)
-        // For images: click opens lightbox, drag moves the point
-        const isImagePoint = ref && ref.type === 'image';
-        const DRAG_THRESHOLD = 5; // pixels before considering it a drag
-
-        pointEl.onmousedown = (e) => {
-          if (e.target === deleteBtn) return;
-          if (e.target.closest('a')) return;
-          e.preventDefault();
-
-          const startMouseX = e.clientX;
-          const startMouseY = e.clientY;
-          let isDragging = false;
-
-          const startRect = container.getBoundingClientRect();
-          const startClickX = ((e.clientX - startRect.left) / startRect.width) * 100;
-          const startClickY = ((e.clientY - startRect.top) / startRect.height) * 100;
-          const offsetX = startClickX - point.x;
-          const offsetY = startClickY - point.y;
-          
-          const onMove = (moveE) => {
-            const dx = moveE.clientX - startMouseX;
-            const dy = moveE.clientY - startMouseY;
-            const distance = Math.sqrt(dx * dx + dy * dy);
-            
-            if (!isDragging && distance > DRAG_THRESHOLD) {
-              isDragging = true;
-              pointEl.classList.add('dragging');
-            }
-            
-            if (isDragging) {
-              const rect = container.getBoundingClientRect();
-              const cursorX = ((moveE.clientX - rect.left) / rect.width) * 100;
-              const cursorY = ((moveE.clientY - rect.top) / rect.height) * 100;
-              const newX = cursorX - offsetX;
-              const newY = cursorY - offsetY;
-              pointEl.style.left = Math.max(0, Math.min(100, newX)) + '%';
-              pointEl.style.top = Math.max(0, Math.min(100, newY)) + '%';
-            }
-          };
-
-          const onUp = (upE) => {
-            document.removeEventListener('mousemove', onMove);
-            document.removeEventListener('mouseup', onUp);
-            pointEl.classList.remove('dragging');
-            
-            if (isDragging) {
-              const rect = container.getBoundingClientRect();
-              const finalX = ((upE.clientX - rect.left) / rect.width) * 100 - offsetX;
-              const finalY = ((upE.clientY - rect.top) / rect.height) * 100 - offsetY;
-              point.x = Math.max(0, Math.min(100, finalX));
-              point.y = Math.max(0, Math.min(100, finalY));
-              saveData();
-            } else if (isImagePoint) {
-              openImageLightbox(ref.content);
-            }
-          };
-
-          document.addEventListener('mousemove', onMove);
-          document.addEventListener('mouseup', onUp);
-        };
-
-        pointsContainer.appendChild(pointEl);
-      });
-    }
-
-    async function fetchUrlMetadata(url) {
-      if (window.location.protocol === 'file:') {
-        console.warn('URL metadata needs the app served over http(s). Open via a local server or deploy to Vercel.');
-        return null;
-      }
-
-      try {
-        const response = await fetch(`/api/metadata?url=${encodeURIComponent(url)}`);
-        if (!response.ok) throw new Error('Network error');
-        const metadata = await response.json();
-        if (metadata.title || metadata.description) return metadata;
-        return null;
-      } catch (e) {
-        console.warn('Failed to fetch metadata for', url, e);
-        return null;
-      }
-    }
-
-    function addMapPoint(refId, x, y) {
-      const session = getCurrentSession();
-      if (!session.mapPoints) session.mapPoints = [];
-      
-      // Check if ref is already on map
-      if (session.mapPoints.some(p => p.refId === refId)) return;
-      
-      session.mapPoints.push({ refId, x, y });
-      saveData();
-      renderMapPoints();
-      renderReferences();
-      
-      // Fetch metadata for URL refs
-      const ref = session.references.find(r => r.id === refId);
-      if (ref && ref.type === 'url' && !ref.metadata) {
-        fetchUrlMetadata(ref.content).then(metadata => {
-          if (metadata && (metadata.title || metadata.description)) {
-            ref.metadata = metadata;
-            saveData();
-            renderMapPoints();
-          }
-        });
-      }
-    }
-
-    function removeMapPoint(idx) {
-      pushUndo();
-      const session = getCurrentSession();
-      session.mapPoints.splice(idx, 1);
-      saveData();
-      renderMapPoints();
-      renderReferences();
-    }
-
-    function initMapDragDrop() {
-      const container = document.getElementById('map-container');
-
-      container.ondragover = (e) => {
-        if (e.dataTransfer.types.includes('text/plain')) {
-          e.preventDefault();
-          container.classList.add('dragover');
-        }
-      };
-
-      container.ondragleave = (e) => {
-        if (!container.contains(e.relatedTarget)) {
-          container.classList.remove('dragover');
-        }
-      };
-
-      container.ondrop = (e) => {
-        e.preventDefault();
-        container.classList.remove('dragover');
-
-        const refId = e.dataTransfer.getData('text/plain');
-        if (!refId) return;
-
-        const rect = container.getBoundingClientRect();
-        const x = ((e.clientX - rect.left) / rect.width) * 100;
-        const y = ((e.clientY - rect.top) / rect.height) * 100;
-
-        pushUndo();
-        addMapPoint(refId, x, y);
-      };
-    }
-
-
-    function openImageLightbox(src) {
-      const lightbox = document.getElementById('map-image-lightbox');
-      const img = document.getElementById('map-image-lightbox-img');
-      img.src = src;
-      lightbox.classList.add('active');
-      document.addEventListener('keydown', handleLightboxEscape);
-    }
-
-    function closeImageLightbox() {
-      const lightbox = document.getElementById('map-image-lightbox');
-      lightbox.classList.remove('active');
-      document.removeEventListener('keydown', handleLightboxEscape);
-    }
-
-    function handleLightboxEscape(e) {
-      if (e.key === 'Escape') {
-        closeImageLightbox();
       }
     }
 
@@ -2110,11 +1313,7 @@
         (line.referenceIds || []).forEach(id => attachedIds.add(id));
       });
       
-      // Also exclude refs that are on the map
-      const mapPointIds = new Set();
-      (session.mapPoints || []).forEach(p => mapPointIds.add(p.refId));
-
-      session.references.filter(ref => !attachedIds.has(ref.id) && !mapPointIds.has(ref.id)).forEach(ref => {
+      session.references.filter(ref => !attachedIds.has(ref.id)).forEach(ref => {
         const div = document.createElement('div');
         div.className = 'reference';
         div.dataset.refId = ref.id;
@@ -2347,14 +1546,9 @@
           line.referenceIds = line.referenceIds.filter(id => id !== refId);
         }
       });
-      // Remove from map points
-      if (session.mapPoints) {
-        session.mapPoints = session.mapPoints.filter(p => p.refId !== refId);
-      }
       saveData();
       renderReferences();
       renderLines();
-      renderMapPoints();
       if (selectedLineId) {
         renderAttachedRefs();
       }
@@ -2369,11 +1563,9 @@
       session.lines.forEach(line => {
         if (line.referenceIds) line.referenceIds = [];
       });
-      if (session.mapPoints) session.mapPoints = [];
       saveData();
       renderReferences();
       renderLines();
-      renderMapPoints();
       if (selectedLineId) renderAttachedRefs();
     }
 
@@ -2557,7 +1749,6 @@
     document.querySelector('.left-panel').addEventListener('paste', (e) => {
       // Only handle if not focused on a text line and in outline mode
       if (document.activeElement.classList.contains('line-text')) return;
-      if (getCurrentSession().type === 'map') return;
 
       const text = e.clipboardData.getData('text');
       if (!text) return;
@@ -2834,51 +2025,6 @@
       return '<ul class="outline-refs">' + items + '</ul>';
     }
 
-    /** One inline fragment per ref (for table cell); multiple refs joined with a separator, same row. */
-    function formatReferenceInlineHtml(ref) {
-      if (!ref) return '';
-      const raw = ref.content == null ? '' : String(ref.content);
-      const label = escapeHtmlTextNode(raw);
-      const effectiveType = ref.type === 'text' ? detectRefType(raw.trim()) : ref.type;
-      if (effectiveType === 'url') {
-        if (isDisallowedExportHref(raw)) return label;
-        return '<a href="' + escapeHtmlAttr(raw) + '" target="_blank" rel="noopener noreferrer">' + label + '</a>';
-      }
-      if (effectiveType === 'image') {
-        if (isDisallowedExportHref(raw)) return label;
-        const esc = escapeHtmlAttr(raw);
-        return '<a href="' + esc + '" target="_blank" rel="noopener noreferrer"><img class="outline-table-inline-img" src="' + esc + '" alt=""></a>';
-      }
-      return label;
-    }
-
-    function renderReferencesTableCell(line, refMap) {
-      const parts = (line.referenceIds || []).map((id) => formatReferenceInlineHtml(refMap.get(id))).filter(Boolean);
-      return parts.join('<span class="outline-table-ref-sep"> · </span>');
-    }
-
-    function buildOutlineTableHtml(session, refMap) {
-      const lines = session.lines || [];
-      if (!lines.length) {
-        return '<p class="outline-empty">No outline lines to export.</p>';
-      }
-      const rows = lines.map((line) => {
-        const indent = line.indent || 0;
-        const outlineCell = line.text || '';
-        const refsCell = renderReferencesTableCell(line, refMap);
-        return (
-          '<tr><td class="outline-table-indent">' + String(indent) + '</td>' +
-          '<td class="outline-table-outline">' + outlineCell + '</td>' +
-          '<td class="outline-table-refs">' + refsCell + '</td></tr>'
-        );
-      }).join('');
-      return (
-        '<table class="outline-export-table">' +
-        '<thead><tr><th scope="col">Level</th><th scope="col">Outline</th><th scope="col">References</th></tr></thead>' +
-        '<tbody>' + rows + '</tbody></table>'
-      );
-    }
-
     function outlineLineTextIsEmpty(html) {
       const d = document.createElement('div');
       d.innerHTML = html || '';
@@ -2941,128 +2087,6 @@
         '.outline-ref a:hover { color: #222; }',
         '.outline-ref--image img { max-width: 100%; max-height: 140px; display: block; margin-top: 0.2rem; border-radius: 2px; }'
       ].join('\n');
-    }
-
-    function getMapExportStyles() {
-      return [
-        '* { box-sizing: border-box; }',
-        "body { font-family: Georgia, 'Times New Roman', serif; margin: 0; padding: 1.5rem; color: #222; background: #fffef9; min-height: 100vh; display: flex; flex-direction: column; }",
-        'h1.export-title { font-size: 1.1rem; font-weight: normal; color: #666; letter-spacing: 0.06em; text-transform: uppercase; margin: 0 0 1rem; border-bottom: 1px dotted #ccc; padding-bottom: 0.5rem; flex-shrink: 0; }',
-        '.map-wrap { flex: 1; min-height: 420px; display: flex; }',
-        '.map-container { flex: 1; position: relative; background-color: transparent; min-height: 400px; }',
-        '.map-axis-x { position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: #ccc; }',
-        '.map-axis-y { position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: #ccc; }',
-        '.map-axis-label { position: absolute; font-size: 11px; color: #666; background: rgba(255,254,249,0.9); padding: 2px 6px; z-index: 2; }',
-        '.map-axis-label-x-low { left: 20px; top: calc(50% + 6px); }',
-        '.map-axis-label-x-high { right: 20px; top: calc(50% + 6px); text-align: right; }',
-        '.map-axis-label-y-low { left: calc(50% - 6px); top: 12px; transform: translateX(-100%); text-align: right; }',
-        '.map-axis-label-y-high { left: calc(50% - 6px); bottom: 12px; transform: translateX(-100%); text-align: right; }',
-        '.map-point { position: absolute; transform: translate(-50%, -50%); width: 180px; background: #fffef9; border: 1px solid #ddd; border-radius: 4px; padding: 7px 9px; z-index: 1; }',
-        '.map-point.map-point--image { padding: 6px; width: auto; min-width: 60px; max-width: 200px; max-height: none; overflow: visible; cursor: zoom-in; }',
-        '.map-point-title { font-size: 10px; font-weight: 500; color: #333; line-height: 1.25; word-break: break-word; }',
-        '.map-point-subtitle { font-size: 9px; color: #888; margin-top: 2px; line-height: 1.25; word-break: break-word; }',
-        '.map-point-title a, .map-point-subtitle a { color: inherit; text-decoration: none; }',
-        '.map-point:has(.map-point-title:hover) .map-point-title a, .map-point:has(.map-point-title:hover) .map-point-subtitle a, .map-point:has(.map-point-subtitle:hover) .map-point-title a, .map-point:has(.map-point-subtitle:hover) .map-point-subtitle a { text-decoration: underline; }',
-        '.map-point-image { display: block; max-width: 100%; width: auto; height: auto; margin: 0 auto; object-fit: contain; border-radius: 2px; }',
-        '.map-image-lightbox { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 9999; display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; transition: opacity 0.2s ease, visibility 0.2s ease; }',
-        '.map-image-lightbox.active { opacity: 1; visibility: visible; }',
-        '.map-image-lightbox-backdrop { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(255, 254, 249, 0.85); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }',
-        '.map-image-lightbox-content { position: relative; max-width: 90vw; max-height: 90vh; z-index: 1; }',
-        '.map-image-lightbox-content img { display: block; max-width: 90vw; max-height: 90vh; object-fit: contain; border-radius: 4px; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15); }',
-        '.map-empty { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: #bbb; font-style: italic; font-size: 14px; }'
-      ].join('\n');
-    }
-
-    function formatMapPointExportHtml(ref, point) {
-      const style = 'left:' + point.x + '%;top:' + point.y + '%';
-      if (ref && ref.type === 'image') {
-        if (isDisallowedExportHref(ref.content)) {
-          return '<div class="map-point" style="' + style + '"><div class="map-point-title">Image</div></div>';
-        }
-        return '<div class="map-point map-point--image" style="' + style + '" data-image-src="' + escapeHtmlAttr(ref.content) + '"><img class="map-point-image" src="' + escapeHtmlAttr(ref.content) + '" alt=""></div>';
-      }
-
-      const { title, subtitle } = getRefTitleAndSubtitle(ref);
-      let inner = '';
-      if (ref && ref.type === 'url' && !isDisallowedExportHref(ref.content)) {
-        inner += '<div class="map-point-title"><a href="' + escapeHtmlAttr(ref.content) + '" target="_blank" rel="noopener noreferrer">' + escapeHtmlTextNode(title) + '</a></div>';
-      } else {
-        inner += '<div class="map-point-title">' + escapeHtmlTextNode(title) + '</div>';
-      }
-      if (subtitle) {
-        if (ref && ref.type === 'url' && !isDisallowedExportHref(ref.content)) {
-          inner += '<div class="map-point-subtitle"><a href="' + escapeHtmlAttr(ref.content) + '" target="_blank" rel="noopener noreferrer">' + escapeHtmlTextNode(subtitle) + '</a></div>';
-        } else {
-          inner += '<div class="map-point-subtitle">' + escapeHtmlTextNode(subtitle) + '</div>';
-        }
-      }
-      return '<div class="map-point" style="' + style + '">' + inner + '</div>';
-    }
-
-    function buildMapExportHtml(session) {
-      const refMap = buildReferenceMap(session.references);
-      const points = session.mapPoints || [];
-      const pointsHtml = points.map((point) => {
-        const ref = refMap.get(point.refId);
-        return formatMapPointExportHtml(ref, point);
-      }).join('');
-
-      const sessionName = session.name || 'Map';
-      const titleText = 'Light Research — ' + sessionName;
-      const axisXLow = session.mapAxisXLow || session.mapAxisX || '';
-      const axisXHigh = session.mapAxisXHigh || '';
-      const axisYLow = session.mapAxisYLow || session.mapAxisY || '';
-      const axisYHigh = session.mapAxisYHigh || '';
-
-      function mapAxisLabelHtml(className, text) {
-        if (!text) return '';
-        return '<span class="map-axis-label ' + className + '">' + escapeHtmlTextNode(text) + '</span>\n';
-      }
-      const styles = getMapExportStyles();
-      const mapInner = points.length
-        ? pointsHtml
-        : '<div class="map-empty">No points on this map yet.</div>';
-      const lightboxMarkup =
-        '<div class="map-image-lightbox" id="map-image-lightbox">' +
-        '<div class="map-image-lightbox-backdrop" id="map-image-lightbox-backdrop"></div>' +
-        '<div class="map-image-lightbox-content">' +
-        '<img id="map-image-lightbox-img" src="" alt="Image preview">' +
-        '</div></div>';
-      const lightboxScript =
-        '<script>(function(){' +
-        'var lightbox=document.getElementById("map-image-lightbox");' +
-        'var lightboxImg=document.getElementById("map-image-lightbox-img");' +
-        'var backdrop=document.getElementById("map-image-lightbox-backdrop");' +
-        'if(!lightbox||!lightboxImg)return;' +
-        'function openLightbox(src){lightboxImg.src=src;lightbox.classList.add("active");}' +
-        'function closeLightbox(){lightbox.classList.remove("active");}' +
-        'document.querySelectorAll(".map-point--image[data-image-src]").forEach(function(point){' +
-        'point.addEventListener("click",function(){openLightbox(point.getAttribute("data-image-src"));});' +
-        '});' +
-        'if(backdrop)backdrop.addEventListener("click",closeLightbox);' +
-        'document.addEventListener("keydown",function(e){if(e.key==="Escape")closeLightbox();});' +
-        '})();<\/script>';
-
-      return '<!DOCTYPE html>\n' +
-        '<html lang="en">\n<head>\n' +
-        '<meta charset="utf-8">\n' +
-        '<meta name="viewport" content="width=device-width, initial-scale=1">\n' +
-        '<title>' + escapeHtmlForTitle(titleText) + '</title>\n' +
-        '<style>\n' + styles + '\n</style>\n' +
-        '</head>\n<body>\n' +
-        '<h1 class="export-title">' + escapeHtmlForTitle(sessionName) + '</h1>\n' +
-        '<div class="map-wrap"><div class="map-container">\n' +
-        '<div class="map-axis-x"></div>\n' +
-        '<div class="map-axis-y"></div>\n' +
-        mapAxisLabelHtml('map-axis-label-x-low', axisXLow) +
-        mapAxisLabelHtml('map-axis-label-x-high', axisXHigh) +
-        mapAxisLabelHtml('map-axis-label-y-low', axisYLow) +
-        mapAxisLabelHtml('map-axis-label-y-high', axisYHigh) +
-        mapInner + '\n' +
-        '</div></div>\n' +
-        lightboxMarkup + '\n' +
-        lightboxScript + '\n' +
-        '</body>\n</html>';
     }
 
     function buildOutlineExportHtml(session) {
@@ -3152,9 +2176,7 @@
       const input = document.getElementById('publish-url-input');
       const desc = document.getElementById('publish-modal-desc');
       input.value = url;
-      desc.textContent = kind === 'map'
-        ? 'Share this link — anyone with it can view your map.'
-        : 'Share this link — anyone with it can view your outline.';
+      desc.textContent = 'Share this link — anyone with it can view your outline.';
       document.getElementById('publish-modal').classList.add('visible');
       input.focus();
       input.select();
@@ -3230,74 +2252,6 @@
       });
     }
 
-    async function publishMap() {
-      await publishContent({
-        html: buildMapExportHtml(getCurrentSession()),
-        type: 'map',
-        btnId: 'publish-map-btn',
-        analyticsPrefix: 'Map',
-      });
-    }
-
-    function exportOutlineHtml() {
-      const html = buildOutlineExportHtml(getCurrentSession());
-
-      const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'light-research-outline-' + new Date().toISOString().slice(0, 10) + '.html';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-    }
-
-    function exportOutlineHtmlTable() {
-      const session = getCurrentSession();
-      const refMap = buildReferenceMap(session.references);
-      const bodyInner = buildOutlineTableHtml(session, refMap);
-      const sessionName = session.name || 'Outline';
-      const titleText = 'Light Research — ' + sessionName + ' (table)';
-      const styles = [
-        '* { box-sizing: border-box; }',
-        "body { font-family: Georgia, 'Times New Roman', serif; margin: 2rem auto; max-width: 52rem; padding: 0 1.25rem; color: #222; background: #fffef9; line-height: 1.45; }",
-        'h1.export-title { font-size: 1.1rem; font-weight: normal; color: #666; letter-spacing: 0.06em; text-transform: uppercase; margin: 0 0 1.5rem; border-bottom: 1px dotted #ccc; padding-bottom: 0.5rem; }',
-        '.outline-empty { color: #999; font-style: italic; }',
-        'table.outline-export-table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; font-size: 0.95rem; }',
-        'table.outline-export-table th, table.outline-export-table td { border: 1px solid #ddd; padding: 0.45rem 0.55rem; vertical-align: top; text-align: left; }',
-        'table.outline-export-table th { background: #f4f1ea; color: #555; font-weight: normal; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }',
-        'td.outline-table-indent { width: 3.25rem; color: #999; text-align: center; font-variant-numeric: tabular-nums; }',
-        'td.outline-table-outline { min-width: 12rem; word-break: break-word; }',
-        'td.outline-table-refs { word-break: break-word; font-size: 0.9rem; line-height: 1.5; }',
-        '.outline-table-ref-sep { color: #bbb; user-select: none; padding: 0 0.15rem; }',
-        '.outline-table-inline-img { max-height: 56px; max-width: 80px; vertical-align: middle; margin: 0 2px; border-radius: 2px; }',
-        'table.outline-export-table td a { color: #555; text-decoration: underline; text-underline-offset: 2px; }',
-        'table.outline-export-table td a:hover { color: #222; }'
-      ].join('\n');
-
-      const html = '<!DOCTYPE html>\n' +
-        '<html lang="en">\n<head>\n' +
-        '<meta charset="utf-8">\n' +
-        '<meta name="viewport" content="width=device-width, initial-scale=1">\n' +
-        '<title>' + escapeHtmlForTitle(titleText) + '</title>\n' +
-        '<style>\n' + styles + '\n</style>\n' +
-        '</head>\n<body>\n' +
-        '<h1 class="export-title">' + escapeHtmlForTitle(sessionName) + '</h1>\n' +
-        bodyInner + '\n' +
-        '</body>\n</html>';
-
-      const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'light-research-outline-table-' + new Date().toISOString().slice(0, 10) + '.html';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-    }
-
     function importData(e) {
       const file = e.target.files[0];
       e.target.value = '';
@@ -3346,7 +2300,7 @@
       currentSessionIndex = data.currentSessionIndex || 0;
       if (!localStorage.getItem('defaultSeeded')) {
         const s = sessions[0];
-        if (sessions.length === 1 && s && !s.type && (!s.lines || s.lines.length === 0) && (!s.references || s.references.length === 0) && (!s.mapPoints || s.mapPoints.length === 0)) {
+        if (sessions.length === 1 && s && !s.type && (!s.lines || s.lines.length === 0) && (!s.references || s.references.length === 0)) {
           const seeded = createDefaultSession();
           seeded.name = s.name || seeded.name;
           sessions[0] = seeded;
@@ -3354,7 +2308,6 @@
         }
         localStorage.setItem('defaultSeeded', '1');
       }
-      initMapDragDrop();
       renderTabs();
       renderLines();
       renderReferences();
