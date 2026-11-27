@@ -773,7 +773,7 @@
               <span class="publish-sep" id="publish-sep" aria-hidden="true" style="display:none">·</span>
               <button type="button" class="publish-btn" id="copy-outline-link-btn" onclick="copyPublishedLink('outline')" style="display:none">copy link</button>
               <span class="publish-sep" aria-hidden="true">·</span>
-              <a class="publish-btn icon-btn" href="/gallery.html" target="_blank" rel="noopener" data-tooltip="gallery" aria-label="gallery" style="text-decoration:none;">✎</a>
+              <a class="icon-btn" href="/gallery.html" target="_blank" rel="noopener" data-tooltip="gallery" aria-label="gallery" style="text-decoration:none;display:inline-flex;align-items:center;text-transform:none;letter-spacing:normal;">✎</a>
             </span>
           </span>
         </div>
@@ -2454,21 +2454,17 @@
       return root;
     }
 
-    // Tree depths 0–2: details/summary only when node has children; leaves use .outline-leaf. Depth 3+: .outline-deeper.
+    // Fully expanded outline: every node is a line, children nested beneath with a guide rule.
     function renderOutlineTreeToHtml(nodes, treeDepth, refMap) {
       if (!nodes || !nodes.length) return '';
       return nodes.map((node) => {
         const text = node.line.text || '';
         const refsHtml = renderLineRefsHtml(node.line, refMap);
-        const childrenHtml = renderOutlineTreeToHtml(node.children, treeDepth + 1, refMap);
         const hasChildren = node.children && node.children.length > 0;
-        if (treeDepth < 3) {
-          if (hasChildren) {
-            return '<details><summary>' + text + '</summary><div class="outline-children">' + refsHtml + childrenHtml + '</div></details>';
-          }
-          return '<div class="outline-leaf">' + text + refsHtml + '</div>';
-        }
-        return '<div class="outline-deeper"><div class="outline-line">' + text + '</div>' + refsHtml + childrenHtml + '</div>';
+        const childrenHtml = hasChildren
+          ? '<div class="outline-children">' + renderOutlineTreeToHtml(node.children, treeDepth + 1, refMap) + '</div>'
+          : '';
+        return '<div class="outline-node outline-depth-' + Math.min(treeDepth, 3) + '"><div class="outline-line">' + text + '</div>' + refsHtml + childrenHtml + '</div>';
       }).join('');
     }
 
@@ -2477,14 +2473,15 @@
         '* { box-sizing: border-box; }',
         "body { font-family: Georgia, 'Times New Roman', serif; margin: 2rem auto; max-width: 42rem; padding: 0 1.25rem; color: #222; background: #fffef9; line-height: 1.45; }",
         'h1.export-title { font-size: 1.1rem; font-weight: normal; color: #666; letter-spacing: 0.06em; text-transform: uppercase; margin: 0 0 1.5rem; border-bottom: 1px dotted #ccc; padding-bottom: 0.5rem; }',
-        'details { margin: 0.35rem 0; }',
-        'summary { cursor: pointer; color: #333; }',
-        '.outline-leaf { margin: 0.35rem 0; color: #333; padding-left: 0.15rem; }',
-        '.outline-children { margin: 0.25rem 0 0.5rem 0.85rem; padding-left: 0.35rem; border-left: 1px solid #e0ddd0; }',
-        '.outline-deeper { margin: 0.35rem 0 0.35rem 0.75rem; padding-left: 0.5rem; border-left: 1px dashed #ddd; }',
-        '.outline-line { margin-bottom: 0.35rem; }',
+        '.outline-node { margin: 0.4rem 0; }',
+        '.outline-line { position: relative; padding-left: 0.95rem; color: #333; }',
+        '.outline-line::before { content: ""; position: absolute; left: 0.1rem; top: 0.62em; width: 4px; height: 4px; border-radius: 50%; background: #c9c5b4; }',
+        '.outline-depth-0 > .outline-line { color: #222; font-size: 1.02rem; }',
+        '.outline-depth-0 > .outline-line::before { background: #999; }',
+        '.outline-depth-2 > .outline-line, .outline-depth-3 > .outline-line { color: #555; }',
+        '.outline-children { margin: 0.2rem 0 0.5rem 0.2rem; padding-left: 0.75rem; border-left: 1px solid #e6e2d4; }',
         '.outline-empty { color: #999; font-style: italic; }',
-        '.outline-refs { list-style: none; margin: 0.35rem 0 0.15rem 0; padding: 0; font-size: 0.88rem; }',
+        '.outline-refs { list-style: none; margin: 0.35rem 0 0.15rem 0.95rem; padding: 0; font-size: 0.88rem; }',
         '.outline-ref { margin: 0.2rem 0; padding-left: 0.35rem; border-left: 2px solid #e8e4d8; }',
         '.outline-ref a { color: #555; text-decoration: underline; text-underline-offset: 2px; }',
         '.outline-ref a:hover { color: #222; }',

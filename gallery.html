@@ -100,17 +100,6 @@
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
     }
 
-    .gallery-card-title {
-      font-family: var(--label-font);
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: #666;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
     .gallery-card-lines {
       flex: 1;
       font-size: 13px;
@@ -191,10 +180,6 @@
           card.target = '_blank';
           card.rel = 'noopener';
 
-          const title = document.createElement('div');
-          title.className = 'gallery-card-title';
-          title.textContent = item.title || (item.type === 'map' ? 'map' : 'outline');
-
           const lines = document.createElement('div');
           lines.className = 'gallery-card-lines';
           (item.lines || []).slice(0, 3).forEach((text) => {
@@ -208,7 +193,6 @@
           date.className = 'gallery-card-date';
           date.textContent = formatDate(item.uploadedAt);
 
-          card.appendChild(title);
           card.appendChild(lines);
           card.appendChild(date);
           list.appendChild(card);
