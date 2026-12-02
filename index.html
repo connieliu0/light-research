@@ -769,7 +769,7 @@
           <span>Outline</span>
           <span style="display:flex; gap:12px; margin-left:auto; align-items:center;">
             <span class="publish-actions">
-              <button type="button" class="publish-btn" id="publish-outline-btn" onclick="publishOutline()">publish ↗</button>
+              <button type="button" class="publish-btn" id="publish-outline-btn" onclick="publishOutline()">publish to gallery ↗</button>
               <span class="publish-sep" id="publish-sep" aria-hidden="true" style="display:none">·</span>
               <button type="button" class="publish-btn" id="copy-outline-link-btn" onclick="copyPublishedLink('outline')" style="display:none">copy link</button>
               <span class="publish-sep" aria-hidden="true">·</span>
@@ -812,7 +812,7 @@
 
   <div class="modal-overlay" id="help-modal">
     <div class="modal" style="width:460px;position:relative;">
-      <button onclick="closeHelpModal()" style="position:absolute;top:12px;right:12px;background:none;border:none;cursor:pointer;font-size:18px;color:#bbb;padding:0;line-height:1;">×</button>
+      <button type="button" aria-label="Close" onclick="closeHelpModal()" style="position:absolute;top:6px;right:6px;background:none;border:none;cursor:pointer;font-size:22px;color:#999;padding:6px 10px;line-height:1;z-index:1;">×</button>
       <h3 style="color:#666;">Keyboard & Controls</h3>
       <p class="mobile-only-note" style="display:none; color:#999; font-size:13px; font-style:italic; margin-bottom:12px;">Please use this site on desktop for full functionality.</p>
       <p style="color:#666; padding-bottom:10px; font-size:14px; line-height:1.4;">Import or paste references, then drag and sort into your outline.</p>
@@ -831,17 +831,12 @@
         <table style="width:50%;border-collapse:collapse;font-size:13px;color:#555;">
           <tbody>
             <tr>
-              <td style="padding:5px 0;color:#999;width:48px;">publish ↗</td>
-              <td style="padding:5px 0;">publish outline as link</td>
-            </tr>
-            <tr>
               <td style="padding:5px 0;color:#999;width:48px;">↓</td>
               <td style="padding:5px 0;">export as JSON</td>
             </tr>
             <tr><td style="padding:5px 0;color:#999;">↑</td><td style="padding:5px 0;">import JSON</td></tr>
             <tr><td style="padding:5px 0;color:#999;">✶✶</td><td style="padding:5px 0;">Are.na import</td></tr>
             <tr><td style="padding:5px 0;color:#999;">Ø</td><td style="padding:5px 0;">clear all references</td></tr>
-            <tr><td style="padding:5px 0;color:#999;">?</td><td style="padding:5px 0;">check shortcuts</td></tr>
           </tbody>
         </table>
       </div>
@@ -2628,6 +2623,13 @@
 
     document.getElementById('help-modal').addEventListener('click', (e) => {
       if (e.target === document.getElementById('help-modal')) closeHelpModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const h = document.getElementById('help-modal');
+        if (h.classList.contains('visible')) closeHelpModal();
+      }
     });
 
     document.getElementById('publish-modal').addEventListener('click', (e) => {
